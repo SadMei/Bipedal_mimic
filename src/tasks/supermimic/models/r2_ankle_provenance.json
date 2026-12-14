@@ -1,0 +1,16 @@
+{
+  "source_repository": "https://github.com/SadMei/Bipedal_AMP",
+  "source_commit": "899fb2a125e09944c0704524f4ac135ba9080d18",
+  "files": {
+    "r2_ankle_geometry.py": {
+      "source": "/root/autodl-tmp/Bipedal_AMP/source/legged_lab/legged_lab/assets/bsrl_closed_ankle_geometry.py",
+      "sha256": "91ac21969225068f4b041633015ff7abe3b10bf2cf714e62d63b02bb05c6b013",
+      "adaptation": "unchanged"
+    },
+    "r2_ankle_transmission.py": {
+      "source": "/root/autodl-tmp/Bipedal_AMP/source/legged_lab/legged_lab/assets/bsrl_ankle_transmission.py",
+      "sha256": "d79fd5cfd47a0ab713608fb0d341e826fe51294d644dd972faa934cd9364686d",
+      "adaptation": "relative geometry import only"
+    }
+  }
+}

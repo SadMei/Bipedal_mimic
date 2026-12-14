@@ -1,5 +1,8 @@
 # SuperMimic Mjlab
 
+Latest models (2026-12-14): [ONNX/PT releases by training condition](checkpoints/README.md). Model binaries use Git LFS. Each condition retains its latest available saved checkpoint; historical G1 results and newer BSRL experiments are listed separately.
+
+
 English | [简体中文](README_zh.md)
 
 ## Contents

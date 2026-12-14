@@ -13,7 +13,7 @@ from ..data.replay_buffer import ReplayBuffer
 from ..mdp.resets import RESET_NOISE
 from ..models.kinematics import validate_robot_metadata
 from ..models.policy import MotionActor, MotionCritic, schema_for_dimension
-from ..models.world_model import WorldModel
+from ..models.world_model_factory import build_world_model
 from .checkpoints import resolve_reference_schema, training_config
 from .diagnostics import replay_diagnostics, sampler_diagnostics
 from .execution import TrainingKernels
@@ -51,7 +51,7 @@ def simulation_parameters(env) -> dict:
       BSRL_SMALL_MOTOR_PEAK_TORQUE,
     )
 
-    return {
+    result = {
       "physics_protocol_version": 3,
       "ankle_topology": (
         "explicit_closed" if env.foundation_config.robot == "bsrl_closed_ankle" else "serial"
@@ -89,6 +89,31 @@ def simulation_parameters(env) -> dict:
       "control_dt": env.step_dt,
       "solver_iterations": env.cfg.sim.mujoco.iterations,
     }
+    if env.foundation_config.physics_profile in ("amp_r2", "amp_r2_calibrated"):
+      from ..config.physics_cfg import R2_PD, R2_PUSH, R2_RUN, R2_TRANSMISSION
+      result.update(
+        physics_protocol_version=4, physics_profile="amp_r2", source_run=R2_RUN,
+        ankle_topology="analytical_parallel", action_scale=0.1,
+        nominal_pd={k: list(v) for k, v in R2_PD.items()},
+        transmission_randomization={k: list(v) for k, v in R2_TRANSMISSION.items()},
+        push_interval_s=[2.5, 5.0], push_velocity_range={k: list(v) for k, v in R2_PUSH.items()},
+        actuator_delay_groups="large_motors/hip_yaw/parallel_ankles",
+        actuator_clock="physics_steps_only",
+        joint_default_randomization="target_offset_only; CAD qpos0 preserved",
+        observation_bias_context="encoder_bias + nominal_default - randomized_target_default",
+        ankle_joint_motor_rating_clamp=False,
+        motor_calibration="historical_R2_envelope; November identification not applied",
+      )
+      result["randomization_schedule"].pop("push_xy")
+      result["randomization_schedule"].update(push_xy_yaw="interval_2.5_5s", ankle_transmission="startup")
+    if env.foundation_config.physics_profile == "amp_r2_calibrated":
+      from ..models.motor_calibration import calibration_metadata
+      result.update(physics_protocol_version=5, physics_profile="amp_r2_calibrated",
+                    motor_calibration=calibration_metadata(), native_joint_friction_and_damping=0.0)
+      result["randomization_schedule"].pop("joint_armature")
+      result["randomization_schedule"].pop("joint_friction")
+      result["randomization_schedule"]["identified_motor_inertia_coulomb_viscous"] = "startup_after_transmission"
+    return result
   return {
     "physics_protocol_version": 2,
     "self_collisions": False,
@@ -183,7 +208,7 @@ class OnlineTrainer:
       or env.foundation_config.motion_anchor_ori_b != config.motion_anchor_ori_b
     ):
       raise ValueError("Environment and policy observation settings differ")
-    self.world = WorldModel(
+    self.world = build_world_model(
       metadata,
       config.world_dims,
       config.termination_mode,
@@ -314,6 +339,8 @@ class OnlineTrainer:
       "normal_motion_ends": int(motion_ends),
       **{"real_" + key: float(value) for key, value in terms.items()},
     }
+    if self.env.foundation_config.physics_profile == "amp_r2_calibrated":
+      self.last_collection["ankle_fault_total_leg_incidents"] = int(self.env._ankle_fault_tracker().count.sum())
     return self.last_collection
 
   def bootstrap(self):
@@ -351,6 +378,13 @@ class OnlineTrainer:
         dynamics=self.kernels.world_rollout,
       )
       loss, parts = self.kernels.world_loss(prediction, batch)
+      if self.config.world_model_type == "enlnn_gru":
+        auxiliary, auxiliary_parts = self.world.auxiliary_loss(
+          prediction, batch, self.config.enlnn_energy_weight,
+          self.config.enlnn_residual_weight, self.config.enlnn_anchor_weight,
+        )
+        loss = loss + auxiliary
+        parts = {**parts, **auxiliary_parts}
       norm = checked_step(loss, self.world, self.world_optimizer)
       self.world_updates += 1
       for name, value in {

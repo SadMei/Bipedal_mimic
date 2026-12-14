@@ -80,10 +80,13 @@ def export_actor(actor, saved, checkpoint, path):
     "reference_schema": saved["reference_schema"],
     "observation_dim": str(actor.observation_dim),
     "reference_dim": str(actor.reference_dim),
-    "normalization": "checkpoint observation and goal normalization included in graph",
+    "normalization": "checkpoint observation/reference preprocessing embedded in graph",
     "world_model_type": saved["config"].get("world_model_type", "mlp"),
-    "input_contract": "history [B,10,obs_dim]; reference_features [B,reference_dim]; output action [B,12]",
+    "input_contract": f"history [B,10,obs_dim]; reference_features [B,reference_dim]; output action [B,{actor.default_q.numel()}]",
     "joint_names": json.dumps(saved["robot_metadata"]["joint_names"]),
+    "simulation": json.dumps(saved["simulation"], sort_keys=True),
+    "physics_profile": saved["config"].get("physics_profile", "legacy"),
+    "default_joint_pos": json.dumps(saved["robot_metadata"]["default_q"].tolist()),
   }
   onnx.helper.set_model_props(graph, metadata)
   onnx.checker.check_model(graph)
@@ -253,6 +256,7 @@ def record(args, run, label):
   policy = OnnxActor(actor, runtime)
   env = SuperMimicEnv(FoundationConfig(
     robot=cfg["robot"], clips=(args.clip,), num_envs=1, seed=0,
+    physics_profile=cfg.get("physics_profile", "legacy"),
     episode_length_s=1e9, terminate_on_failure=True,
     relative_orientation=cfg["relative_orientation"], motion_anchor_ori_b=cfg["motion_anchor_ori_b"],
   ), device=args.device)

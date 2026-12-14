@@ -20,7 +20,8 @@ from .config.robot_cfg import (
   get_supermimic_robot_cfg,
 )
 from .config.task_cfg import FoundationConfig
-from .mdp.bsrl_events import scale_body_mass_and_inertia
+from .config.physics_cfg import CALIBRATED_PROFILE, R2_PROFILES, R2_PUSH, R2_TRANSMISSION
+from .mdp.bsrl_events import scale_body_mass_and_inertia, randomize_r2_transmission, randomize_r2_delays, randomize_r2_default_position
 from .models.closed_ankle import SemanticJointPositionActionCfg
 
 
@@ -34,6 +35,7 @@ class FoundationMujocoCfg(MujocoCfg):
 
 def make_env_cfg(config: FoundationConfig) -> ManagerBasedRlEnvCfg:
   closed_ankle = config.robot == "bsrl_closed_ankle"
+  r2 = config.physics_profile in R2_PROFILES
   foot_expr = foot_collision_expr(config.robot)
   foot = SceneEntityCfg("robot", geom_names=foot_expr)
   torso = SceneEntityCfg("robot", body_names=(config.layout.motion_anchor_body,))
@@ -44,9 +46,11 @@ def make_env_cfg(config: FoundationConfig) -> ManagerBasedRlEnvCfg:
   com = {0: (-0.025, 0.025), 1: (-0.05, 0.05), 2: (-0.05, 0.05)}
   if not config.randomization:
     com = {i: (0.0, 0.0) for i in range(3)}
-  robot_cfg = get_supermimic_robot_cfg(config.robot)
+  robot_cfg = get_supermimic_robot_cfg(config.robot, config.physics_profile)
   joint_names = [j.name for j in robot_cfg.spec_fn().joints]
   action_scale = BSRL_ACTION_SCALE if config.layout.num_joints == 12 else G1_ACTION_SCALE
+  if r2:
+    action_scale = {".*": 0.1}
   if config.layout.num_joints == 12:
     body = SceneEntityCfg("robot", body_names=(".*",))
     random = config.randomization
@@ -168,6 +172,30 @@ def make_env_cfg(config: FoundationConfig) -> ManagerBasedRlEnvCfg:
         params={"asset_cfg": torso, "ranges": com, "operation": "add"},
       ),
     }
+  if r2:
+    events["joint_default_pos"] = EventTermCfg(
+      func=randomize_r2_default_position, mode="startup",
+      params={"half_width": 0.05 if config.randomization else 0.0})
+    events["actuator_delay"] = EventTermCfg(
+      func=randomize_r2_delays, mode="reset",
+      params={"lag_range": (0, 4) if config.randomization else (0, 0)})
+    events["ankle_transmission"] = EventTermCfg(
+      func=randomize_r2_transmission, mode="startup",
+      params=R2_TRANSMISSION.copy() if config.randomization else {
+        "ratio_range": (1.0, 1.0), "strength_range": (1.0, 1.0),
+        "response_time_range": (0.0, 0.0)})
+    events["push_robot"].interval_range_s = (2.5, 5.0)
+    events["push_robot"].params["velocity_range"] = (
+      R2_PUSH.copy() if config.randomization else {key: (0.0, 0.0) for key in R2_PUSH})
+  if config.physics_profile == CALIBRATED_PROFILE:
+    from .mdp.bsrl_events import randomize_calibrated_parameters
+    del events["joint_armature"]
+    del events["joint_friction"]
+    scale = (.8, 1.2) if config.randomization else (1., 1.)
+    # Must follow ankle_transmission: J_true includes its sampled ratio.
+    events["calibrated_parameters"] = EventTermCfg(
+      func=randomize_calibrated_parameters, mode="startup",
+      params={"inertia_scale": scale, "coulomb_scale": scale, "viscous_scale": scale})
   return ManagerBasedRlEnvCfg(
     seed=config.seed,
     scene=SceneCfg(

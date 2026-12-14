@@ -7,6 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 from queue import SimpleQueue
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import mujoco
 import numpy as np
@@ -16,6 +17,7 @@ from src.tasks.supermimic.config.rl_cfg import OnlineConfig
 from src.tasks.supermimic.config.task_cfg import FoundationConfig
 from src.tasks.supermimic.data.world_model_data import file_sha256
 from src.tasks.supermimic.mdp.state import observe
+from src.tasks.supermimic.models.legacy_policy import LegacyMotionActor
 from src.tasks.supermimic.models.policy import MotionActor
 from src.tasks.supermimic.models.world_model import WorldModel
 from src.tasks.supermimic.rl.checkpoints import save_checkpoint, world_model_checkpoint
@@ -192,6 +194,57 @@ class WorldModelPlaybackIntegrationTests(unittest.TestCase):
 
     torch.set_num_threads(2)
     cls.metadata = robot_metadata()
+
+  def test_preview_actions_match_full_actor_with_learned_input_normalization(self):
+    from src.tasks.supermimic.env import SuperMimicEnv
+    from tests.supermimic_fixtures import make_motions
+
+    with tempfile.TemporaryDirectory() as directory:
+      manifest, _ = make_motions(Path(directory), self.metadata)
+      env = SuperMimicEnv(
+        FoundationConfig(manifest=manifest, num_envs=1, episode_length_s=1e9),
+        device="cpu",
+      )
+      try:
+        for actor_class in (MotionActor, LegacyMotionActor):
+          for normalized in (False, True):
+            with self.subTest(actor=actor_class.__name__, normalized=normalized):
+              torch.manual_seed(42)
+              actor = actor_class(
+                self.metadata["default_q"], (8,), input_normalization=normalized
+              ).eval()
+              world = WorldModel(self.metadata, (8,)).eval()
+              with torch.no_grad():
+                actor.decoder[-1].weight.normal_(std=0.1)
+                if normalized:
+                  for norm in (actor.obs_norm, actor.goal_norm):
+                    norm.mean.fill_(0.7)
+                    norm.var.fill_(0.16)
+                    norm.std.fill_(0.4)
+                    norm.count.fill_(1000)
+              env.reset(seed=0, options={"motion_id": 0, "frame_id": 0})
+              initial = env.read_state().clone()
+              history = env.policy_input()["history"].clone()
+              expected_actions = []
+              with torch.no_grad():
+                state = initial
+                for frame in range(4):
+                  reference = env.library.get_future(
+                    torch.tensor([0]), torch.tensor([frame])
+                  )
+                  action = actor(history, reference)
+                  expected_actions.append(action)
+                  state = world(state, action, env.context)
+                  observation = observe(state, action, actor.default_q, env.context)
+                  history = torch.cat((history[:, 1:], observation[:, None]), 1)
+              preview = WorldModelFuturePreview(env, world, actor, horizon=3, refresh=2)
+              with patch.object(world, "forward", wraps=world.forward) as dynamics:
+                preview.on_frame(env, 0, 0, initial, 0)
+              self.assertEqual(dynamics.call_count, len(expected_actions))
+              for call, expected in zip(dynamics.call_args_list, expected_actions):
+                torch.testing.assert_close(call.args[1], expected, atol=1e-6, rtol=1e-5)
+      finally:
+        env.close()
 
   def test_future_preview_rollout_time_alignment_and_physics_isolation(self):
     from src.tasks.supermimic.env import SuperMimicEnv

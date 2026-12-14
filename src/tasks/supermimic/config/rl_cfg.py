@@ -4,6 +4,7 @@ import math
 from dataclasses import dataclass
 
 from .morphology import robot_layout
+from .physics_cfg import validate_physics_profile
 
 
 @dataclass(frozen=True)
@@ -45,20 +46,33 @@ class OnlineConfig:
   world_history_length: int = 32
   world_gru_hidden_size: int = 256
   world_gru_layers: int = 2
+  enlnn_energy_weight: float = 0.2
+  enlnn_residual_weight: float = 1e-4
+  enlnn_anchor_weight: float = 1e-4
   robot: str = "g1_29dof"
+  physics_profile: str = "legacy"
 
   def __post_init__(self):
-    if self.world_model_type not in ("mlp", "gru"):
-      raise ValueError("world_model_type must be mlp or gru")
+    validate_physics_profile(self.robot, self.physics_profile)
+    if self.world_model_type not in ("mlp", "gru", "enlnn_gru"):
+      raise ValueError("world_model_type must be mlp, gru or enlnn_gru")
     if min(
       self.world_history_length, self.world_gru_hidden_size, self.world_gru_layers
     ) < 1:
       raise ValueError("World history and GRU sizes must be positive")
-    if self.world_model_type == "gru":
+    if self.world_model_type in ("gru", "enlnn_gru"):
       if self.compile:
         raise ValueError("GRU currently requires --no-compile")
       if self.capacity < self.world_history_length + 7:
         raise ValueError("GRU replay capacity must retain history plus eight-step targets")
+    if any(not math.isfinite(x) or x < 0 for x in (
+      self.enlnn_energy_weight, self.enlnn_residual_weight, self.enlnn_anchor_weight
+    )):
+      raise ValueError("EnLNN regularization weights must be finite and nonnegative")
+    if self.world_model_type == "enlnn_gru" and (
+      self.robot != "bsrl_12dof" or self.world_prediction != "state_delta"
+    ):
+      raise ValueError("EnLNN currently requires serial bsrl_12dof and state_delta interface")
     if self.world_prediction not in ("state_delta", "velocity_residual"):
       raise ValueError("world_prediction must be state_delta or velocity_residual")
     layout = robot_layout(self.robot)

@@ -47,7 +47,7 @@ from src.tasks.supermimic.rl.training_runner import (
 )
 
 
-def evaluate_actor(actor, manifest, config, device, limit=None, max_envs=64):
+def evaluate_actor(actor, manifest, config, device, limit=None, max_envs=64, diagnostics_dir=None):
   from src.tasks.supermimic.env import SuperMimicEnv
 
   saved_rng, training = rng_state(), actor.training
@@ -57,6 +57,7 @@ def evaluate_actor(actor, manifest, config, device, limit=None, max_envs=64):
     env = SuperMimicEnv(
       FoundationConfig(
         robot=config.robot,
+        physics_profile=config.physics_profile,
         manifest=manifest,
         clips=config.clips,
         num_envs=evaluation_env_count(manifest, config.clips, max_envs),
@@ -65,7 +66,7 @@ def evaluate_actor(actor, manifest, config, device, limit=None, max_envs=64):
         relative_orientation=config.relative_orientation,
         motion_anchor_ori_b=config.motion_anchor_ori_b,
       ),
-      device=device,
+      device=device, diagnostics_dir=diagnostics_dir,
     )
     return evaluate(env, actor, limit)
   finally:
@@ -78,6 +79,7 @@ def evaluate_actor(actor, manifest, config, device, limit=None, max_envs=64):
 def main():
   parser = argparse.ArgumentParser(description=__doc__)
   add_robot_argument(parser)
+  parser.add_argument("--physics-profile", choices=("legacy", "amp_r2", "amp_r2_calibrated"))
   parser.add_argument("--manifest", type=Path)
   parser.add_argument("--device", default="cuda:0")
   parser.add_argument("--output", type=Path)
@@ -110,7 +112,9 @@ def main():
   add_logging_arguments(parser)
   parser.add_argument("--termination-mode", choices=("learned", "analytic"))
   parser.add_argument("--amp", choices=("bf16", "none"))
-  parser.add_argument("--world-model-type", choices=("mlp", "gru"))
+  parser.add_argument("--world-model-type", choices=("mlp", "gru", "enlnn_gru"))
+  for name in ("enlnn-energy-weight", "enlnn-residual-weight", "enlnn-anchor-weight"):
+    parser.add_argument("--" + name, type=float)
   for name in ("world-history-length", "world-gru-hidden-size", "world-gru-layers"):
     parser.add_argument("--" + name, type=int)
   parser.add_argument(
@@ -293,6 +297,7 @@ def main():
       env = runtime.env = SuperMimicEnv(
         FoundationConfig.training(
           robot=args.robot,
+          physics_profile=config.physics_profile,
           manifest=args.manifest,
           num_envs=config.num_envs,
           clips=config.clips,
@@ -301,11 +306,14 @@ def main():
           relative_orientation=config.relative_orientation,
           motion_anchor_ori_b=config.motion_anchor_ori_b,
         ),
-        device=args.device,
+        device=args.device, diagnostics_dir=output / "ankle_diagnostics",
       )
+      if config.physics_profile == "amp_r2_calibrated":
+        from src.tasks.supermimic.models.calibrated_audit import audit_calibrated_plant
+        write_json(output / "calibration_audit.json", audit_calibrated_plant(env))
       trainer = runtime.trainer = OnlineTrainer(
         env,
-        robot_metadata(args.robot),
+        robot_metadata(args.robot, config.physics_profile),
         config,
         total_iterations=args.iterations,
       )
@@ -416,6 +424,7 @@ def main():
           args.device,
           args.evaluation_limit,
           max_envs=args.eval_num_envs,
+          diagnostics_dir=output / "ankle_diagnostics" / f"evaluation_{trainer.iteration:06d}",
         )
       report["evaluation_wall_seconds"] = time.perf_counter() - evaluation_started
       report["iteration"] = trainer.iteration

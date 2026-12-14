@@ -1,0 +1,334 @@
+{
+  "repo": "Bipedal_mimic",
+  "condition": "bsrl_r2_scheme_c_mlp",
+  "source_run": "outputs/lafan_bsrl_r2_calibrated_mlp_30000_20261211T071221Z",
+  "iteration": 30000,
+  "status": "completed_30000",
+  "directory": "checkpoints/latest/bsrl_r2_scheme_c_mlp",
+  "policy_source": "outputs/lafan_bsrl_r2_calibrated_mlp_30000_20261211T071221Z/policy_iteration_030000.pt",
+  "world_source": "outputs/lafan_bsrl_r2_calibrated_mlp_30000_20261211T071221Z/world_model_iteration_030000.pt",
+  "training_source": "outputs/lafan_bsrl_r2_calibrated_mlp_30000_20261211T071221Z/last.pt",
+  "export_kind": "mimic",
+  "onnx_validation": {
+    "inputs": {
+      "history": [
+        "batch",
+        10,
+        48
+      ],
+      "reference_features": [
+        "batch",
+        1290
+      ]
+    },
+    "outputs": {
+      "action": [
+        "batch",
+        12
+      ]
+    },
+    "onnx_checker": true,
+    "finite_inference": true,
+    "torch_max_abs_error": 1.9073486328125e-06
+  },
+  "config": {
+    "seed": 0,
+    "num_envs": 128,
+    "capacity": 256,
+    "warmup_steps": 32,
+    "wm_only_iters": 0,
+    "collect_steps": 5,
+    "updates_per_collect": 2,
+    "wm_batches": 10,
+    "wm_batch_size": 128,
+    "policy_batch_size": 128,
+    "horizon": 32,
+    "critic_epochs": 5,
+    "critic_minibatches": 4,
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "action_noise": 0.1,
+    "episode_length_s": 10.0,
+    "world_dims": [
+      2048,
+      2048,
+      2048
+    ],
+    "actor_dims": [
+      2048,
+      1024,
+      512,
+      256
+    ],
+    "critic_dims": [
+      256,
+      128
+    ],
+    "clips": [],
+    "termination_mode": "learned",
+    "relative_orientation": false,
+    "motion_anchor_ori_b": true,
+    "diagnostics_batch_size": 64,
+    "compile": false,
+    "amp": "none",
+    "reference_dim": 1290,
+    "actor_input_normalization": true,
+    "critic_input_normalization": true,
+    "world_prediction": "state_delta",
+    "world_model_normalization": true,
+    "world_model_type": "mlp",
+    "world_history_length": 32,
+    "world_gru_hidden_size": 256,
+    "world_gru_layers": 2,
+    "enlnn_energy_weight": 0.2,
+    "enlnn_residual_weight": 0.0001,
+    "enlnn_anchor_weight": 0.0001,
+    "robot": "bsrl_12dof",
+    "physics_profile": "amp_r2_calibrated"
+  },
+  "physics": {
+    "physics_protocol_version": 5,
+    "ankle_topology": "analytical_parallel",
+    "self_collisions": true,
+    "training_reset_noise": {
+      "position_m": [
+        0.05,
+        0.05,
+        0.01
+      ],
+      "rotation_vector_rad": [
+        0.1,
+        0.1,
+        0.2
+      ],
+      "linear_velocity_m_s": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "angular_velocity_rad_s": [
+        0.52,
+        0.52,
+        0.78
+      ],
+      "joint_position_rad": 0.1
+    },
+    "randomization_schedule": {
+      "physics_material": "reset",
+      "joint_default_pos": "startup",
+      "base_com": "startup",
+      "actuator_gains": "startup",
+      "body_mass_and_inertia": "startup",
+      "actuator_delay": "reset",
+      "push_xy_yaw": "interval_2.5_5s",
+      "ankle_transmission": "startup",
+      "identified_motor_inertia_coulomb_viscous": "startup_after_transmission"
+    },
+    "action_scale": 0.1,
+    "actuator_delay_physics_steps": [
+      0,
+      4
+    ],
+    "motors": {
+      "large": {
+        "peak_torque_nm": 216.0,
+        "peak_speed_rad_s": 15.132004614790837,
+        "peak_power_w": 1050.0
+      },
+      "small": {
+        "peak_torque_nm": 112.0,
+        "peak_speed_rad_s": 26.17993877991494,
+        "peak_power_w": 1250.0
+      }
+    },
+    "nconmax": 128,
+    "njmax": 1024,
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "solver_iterations": 10,
+    "physics_profile": "amp_r2_calibrated",
+    "source_run": "2026-09-28_15-29-53_accad34_scale01_deploypd_robust_r2_ankle_transmission_40000it_8192env_20260928_1531",
+    "nominal_pd": {
+      "hip_yaw": [
+        200.0,
+        2.0
+      ],
+      "hip_roll": [
+        200.0,
+        2.0
+      ],
+      "hip_pitch": [
+        300.0,
+        2.0
+      ],
+      "knee_pitch": [
+        300.0,
+        2.0
+      ],
+      "ankle_pitch": [
+        120.0,
+        0.0
+      ],
+      "ankle_roll": [
+        40.0,
+        0.0
+      ]
+    },
+    "transmission_randomization": {
+      "ratio_range": [
+        0.97,
+        1.03
+      ],
+      "strength_range": [
+        0.9,
+        1.0
+      ],
+      "response_time_range": [
+        0.0,
+        0.005
+      ]
+    },
+    "push_interval_s": [
+      2.5,
+      5.0
+    ],
+    "push_velocity_range": {
+      "x": [
+        -0.3,
+        0.3
+      ],
+      "y": [
+        -0.3,
+        0.3
+      ],
+      "yaw": [
+        -0.2,
+        0.2
+      ]
+    },
+    "actuator_delay_groups": "large_motors/hip_yaw/parallel_ankles",
+    "actuator_clock": "physics_steps_only",
+    "joint_default_randomization": "target_offset_only; CAD qpos0 preserved",
+    "observation_bias_context": "encoder_bias + nominal_default - randomized_target_default",
+    "ankle_joint_motor_rating_clamp": false,
+    "motor_calibration": {
+      "version": "scheme_c_dr_localreset_20261208",
+      "Z70": {
+        "model": "SETZ70-1EB-J",
+        "ratio": 16,
+        "inertia": 0.00846365,
+        "coulomb": 0.492394,
+        "viscous": 0.01677001,
+        "kt_apeak": 1.26,
+        "continuous_arms": 9.0,
+        "peak_torque": 112.0,
+        "peak_speed": 26.17993877991494,
+        "peak_power": 1250.0
+      },
+      "Z90": {
+        "model": "SETZ90-1FF-J",
+        "ratio": 18,
+        "inertia": 0.02844967,
+        "coulomb": 0.891132,
+        "viscous": 0.11444466,
+        "kt_apeak": 2.16,
+        "continuous_arms": 10.0,
+        "peak_torque": 216.0,
+        "peak_speed": 15.132004614790837,
+        "peak_power": 1050.0
+      },
+      "hardware_map": {
+        "hip_pitch": "Z90",
+        "hip_yaw": "Z70",
+        "hip_roll": "Z90",
+        "knee_pitch": "Z90",
+        "ankle_motors": "Z70"
+      },
+      "sqrt2_already_applied": true,
+      "independent_torque_calibration": false,
+      "peak_envelope": "nameplate; not q1000 or current-derived alternative",
+      "friction_model": "-c*tanh(output_velocity/0.1)-b*output_velocity",
+      "friction_regularization_rad_s": 0.1,
+      "identified_parameter_randomization": {
+        "distribution": "uniform",
+        "inertia_scale": [
+          0.8,
+          1.2
+        ],
+        "coulomb_scale": [
+          0.8,
+          1.2
+        ],
+        "viscous_scale": [
+          0.8,
+          1.2
+        ],
+        "sampling": "independent per environment and motor at startup; persists across reset",
+        "basis": "R2 armature relative range; engineering uncertainty, not a fitted confidence interval"
+      },
+      "ankle_failure_policy": "first-input capture; local geometry terminates episode; nonfinite aborts run",
+      "ankle_inertia_model": "constant diagonal of J_ref.T diag(Jout) J_ref",
+      "ankle_reference_pitch_roll": [
+        -0.2,
+        0.0
+      ],
+      "ankle_inertia_limitations": "reference linearization; omits off-diagonal and pose variation",
+      "r2_pd": {
+        "hip_yaw": [
+          200.0,
+          2.0
+        ],
+        "hip_roll": [
+          200.0,
+          2.0
+        ],
+        "hip_pitch": [
+          300.0,
+          2.0
+        ],
+        "knee_pitch": [
+          300.0,
+          2.0
+        ],
+        "ankle_pitch": [
+          120.0,
+          0.0
+        ],
+        "ankle_roll": [
+          40.0,
+          0.0
+        ]
+      }
+    },
+    "native_joint_friction_and_damping": 0.0
+  },
+  "robot": "bsrl_12dof",
+  "training_checkpoint_matches_lightweight_weights": true,
+  "artifacts": [
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_mlp/policy.onnx",
+      "role": "actor_onnx",
+      "size_bytes": 36878373,
+      "sha256": "e491fa243ee9ed727c19ac68d588f4cbdeff8b1fddb7959c794fe770999ef865"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_mlp/policy.pt",
+      "role": "actor_weights",
+      "size_bytes": 36908037,
+      "sha256": "40162e0162f27cfc5d3ae13fd401de88e63cfa1d935cff56695c4a8da0726f69"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_mlp/world_model.pt",
+      "role": "world_model_weights",
+      "size_bytes": 34478371,
+      "sha256": "c8266c2bee46b98d86e1f4d48d9863aeecaae0de644593abaff23275b448fa9c"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_mlp/training.pt",
+      "role": "training_resume",
+      "size_bytes": 263675085,
+      "sha256": "3517f3b8fef79543de9d2730fa68fd46c3cd44e4c0a09f1d13a8bc051580dcf2"
+    }
+  ]
+}

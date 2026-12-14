@@ -1,6 +1,7 @@
 """mjlab collection environment with synchronized, pre-reset transitions."""
 
 import math
+from pathlib import Path
 
 import torch
 from mjlab.envs import ManagerBasedRlEnv
@@ -9,6 +10,7 @@ from torch import Tensor
 from .config.morphology import motion_anchor_index, tracked_bodies
 from .config.robot_cfg import foot_collision_expr
 from .config.task_cfg import FoundationConfig
+from .config.physics_cfg import CALIBRATED_PROFILE, R2_PROFILES
 from .data.motion_library import MotionLibrary
 from .env_cfg import make_env_cfg
 from .mdp.reset_sampler import ResetSampler
@@ -26,9 +28,11 @@ from .models.closed_ankle import BSRL_SEMANTIC_JOINTS, ClosedAnkleGeometry
 
 class SuperMimicEnv(ManagerBasedRlEnv):
   def __init__(
-    self, config: FoundationConfig, device: str = "cuda:0", render_mode=None
+    self, config: FoundationConfig, device: str = "cuda:0", render_mode=None,
+    diagnostics_dir: str | Path | None = None,
   ):
     self.foundation_config = config
+    self.diagnostics_dir = Path(diagnostics_dir) if diagnostics_dir else None
     self.layout = config.layout
     self.tracked_bodies = tracked_bodies(config.robot)
     self.motion_anchor_index = motion_anchor_index(config.robot)
@@ -47,6 +51,10 @@ class SuperMimicEnv(ManagerBasedRlEnv):
     self.default_joint_pos = self.robot.data.default_joint_pos[
       :, self.semantic_joint_ids
     ]
+    if config.physics_profile in R2_PROFILES:
+      # The differentiable observation decoder also uses nominal default_q.
+      # Encode each plant's target offset in context so real/imagined inputs agree.
+      self.default_joint_pos = self.robot._r2_nominal_default_joint_pos[:, self.semantic_joint_ids]
     self.closed_ankle_geometry = (
       ClosedAnkleGeometry(device) if config.robot == "bsrl_closed_ankle" else None
     )
@@ -307,6 +315,11 @@ class SuperMimicEnv(ManagerBasedRlEnv):
     self.context[env_ids, 1 : 1 + self.layout.num_joints] = (
       self.robot.data.encoder_bias[env_ids][:, self.semantic_joint_ids]
     )
+    if self.foundation_config.physics_profile in R2_PROFILES:
+      self.context[env_ids, 1 : 1 + self.layout.num_joints] += (
+        self.default_joint_pos[env_ids]
+        - self.robot.data.default_joint_pos[env_ids][:, self.semantic_joint_ids]
+      )
     original_com = torch.as_tensor(
       self.sim.mj_model.body_ipos[self.torso_id].copy(),
       dtype=self.context.dtype,
@@ -364,10 +377,19 @@ class SuperMimicEnv(ManagerBasedRlEnv):
     for _ in range(self.cfg.decimation):
       self._sim_step_counter += 1
       self.action_manager.apply_action()
+      if self.foundation_config.physics_profile in R2_PROFILES:
+        for actuator in self.robot.actuators:
+          actuator.begin_physics_step()
       self.scene.write_data_to_sim()
       self.sim.step()
       self.check_simulation_capacity()
       self.scene.update(dt=self.physics_dt)
+    if self.foundation_config.physics_profile == CALIBRATED_PROFILE:
+      self._ankle_fault_tracker().write_first(self._ankle_diagnostics_dir())
+    if self.foundation_config.physics_profile in R2_PROFILES:
+      for actuator in self.robot.actuators:
+        if hasattr(actuator.base_actuator, "audit"):
+          actuator.base_actuator.audit()
     self.sim.forward()
     self.sim.sense()
     self.check_simulation_capacity()
@@ -375,6 +397,18 @@ class SuperMimicEnv(ManagerBasedRlEnv):
     if not torch.isfinite(state).all():
       raise FloatingPointError("Nonfinite simulator state")
     return state
+
+  def _ankle_fault_tracker(self):
+    from .models.calibrated_actuator import CalibratedAnkleActuator
+    return next(a.base_actuator.transmission.fault_tracker for a in self.robot.actuators
+                if isinstance(a.base_actuator, CalibratedAnkleActuator))
+
+  def _ankle_diagnostics_dir(self):
+    if self.diagnostics_dir is None:
+      # A standalone caller still retains evidence; never overwrite an old run.
+      import tempfile
+      self.diagnostics_dir = Path(tempfile.mkdtemp(prefix="supermimic_ankle_fault_"))
+    return self.diagnostics_dir
 
   @torch.no_grad()
   def step(self, action: Tensor):
@@ -417,6 +451,12 @@ class SuperMimicEnv(ManagerBasedRlEnv):
     terminated = failure["height_failure"] | failure["tilt_failure"]
     if not self.foundation_config.terminate_on_failure:
       terminated = torch.zeros_like(terminated)
+    if self.foundation_config.physics_profile == CALIBRATED_PROFILE:
+      tracker = self._ankle_fault_tracker()
+      ankle_failure = tracker.pending.any(-1)
+      failure["ankle_failure"] = ankle_failure
+      terminated |= ankle_failure
+      metrics["ankle_fault_total_leg_incidents"] = tracker.count.sum().float()
     self.episode_length_buf += 1
     self.common_step_counter += 1
     time_out = self.episode_length_buf >= math.ceil(

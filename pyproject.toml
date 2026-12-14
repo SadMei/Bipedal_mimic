@@ -16,3 +16,17 @@ comparison = ["onnx>=1.17", "onnxruntime>=1.20", "pillow>=10"]
 
 [tool.setuptools.packages.find]
 include = ["src", "src.*"]
+
+# Keep the experiment's PyTorch version, using a build compatible with the
+# migrated R570 driver. PyPI's Linux default for 2.14.1 requires CUDA 13.
+[tool.uv]
+constraint-dependencies = ["torch==2.14.1", "torchvision==0.29.1"]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
+torchvision = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]

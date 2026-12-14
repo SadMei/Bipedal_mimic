@@ -23,7 +23,7 @@ from ..mdp.state import (
 )
 
 
-def robot_metadata(robot: str = "g1_29dof") -> dict:
+def robot_metadata(robot: str = "g1_29dof", physics_profile: str = "legacy") -> dict:
   import mujoco
   import numpy as np
   from mjlab.entity import Entity
@@ -36,7 +36,7 @@ def robot_metadata(robot: str = "g1_29dof") -> dict:
   cfg = (
     get_supermimic_robot_cfg()
     if metadata_robot == "g1_29dof"
-    else get_supermimic_robot_cfg(metadata_robot)
+    else get_supermimic_robot_cfg(metadata_robot, physics_profile)
   )
   layout = robot_layout(robot)
   robot = Entity(cfg)
@@ -130,6 +130,12 @@ def robot_metadata(robot: str = "g1_29dof") -> dict:
       else json.dumps(value).encode()
     )
   metadata["signature"] = digest.hexdigest()
+  if physics_profile in ("amp_r2", "amp_r2_calibrated"):
+    from ..config.physics_cfg import R2_PD
+    metadata["physics_profile"] = physics_profile
+    metadata["action_scale"] = 0.1
+    metadata["nominal_kp"] = torch.tensor([R2_PD[n.removeprefix("joint_left_").removeprefix("joint_right_")][0] for n in robot.joint_names])
+    metadata["nominal_kd"] = torch.tensor([R2_PD[n.removeprefix("joint_left_").removeprefix("joint_right_")][1] for n in robot.joint_names])
   return metadata
 
 

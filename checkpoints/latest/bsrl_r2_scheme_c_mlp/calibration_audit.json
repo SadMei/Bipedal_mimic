@@ -1,0 +1,309 @@
+{
+  "passed": true,
+  "calibration": {
+    "version": "scheme_c_dr_localreset_20261208",
+    "Z70": {
+      "model": "SETZ70-1EB-J",
+      "ratio": 16,
+      "inertia": 0.00846365,
+      "coulomb": 0.492394,
+      "viscous": 0.01677001,
+      "kt_apeak": 1.26,
+      "continuous_arms": 9.0,
+      "peak_torque": 112.0,
+      "peak_speed": 26.17993877991494,
+      "peak_power": 1250.0
+    },
+    "Z90": {
+      "model": "SETZ90-1FF-J",
+      "ratio": 18,
+      "inertia": 0.02844967,
+      "coulomb": 0.891132,
+      "viscous": 0.11444466,
+      "kt_apeak": 2.16,
+      "continuous_arms": 10.0,
+      "peak_torque": 216.0,
+      "peak_speed": 15.132004614790837,
+      "peak_power": 1050.0
+    },
+    "hardware_map": {
+      "hip_pitch": "Z90",
+      "hip_yaw": "Z70",
+      "hip_roll": "Z90",
+      "knee_pitch": "Z90",
+      "ankle_motors": "Z70"
+    },
+    "sqrt2_already_applied": true,
+    "independent_torque_calibration": false,
+    "peak_envelope": "nameplate; not q1000 or current-derived alternative",
+    "friction_model": "-c*tanh(output_velocity/0.1)-b*output_velocity",
+    "friction_regularization_rad_s": 0.1,
+    "identified_parameter_randomization": {
+      "distribution": "uniform",
+      "inertia_scale": [
+        0.8,
+        1.2
+      ],
+      "coulomb_scale": [
+        0.8,
+        1.2
+      ],
+      "viscous_scale": [
+        0.8,
+        1.2
+      ],
+      "sampling": "independent per environment and motor at startup; persists across reset",
+      "basis": "R2 armature relative range; engineering uncertainty, not a fitted confidence interval"
+    },
+    "ankle_failure_policy": "first-input capture; local geometry terminates episode; nonfinite aborts run",
+    "ankle_inertia_model": "constant diagonal of J_ref.T diag(Jout) J_ref",
+    "ankle_reference_pitch_roll": [
+      -0.2,
+      0.0
+    ],
+    "ankle_inertia_limitations": "reference linearization; omits off-diagonal and pose variation",
+    "r2_pd": {
+      "hip_yaw": [
+        200.0,
+        2.0
+      ],
+      "hip_roll": [
+        200.0,
+        2.0
+      ],
+      "hip_pitch": [
+        300.0,
+        2.0
+      ],
+      "knee_pitch": [
+        300.0,
+        2.0
+      ],
+      "ankle_pitch": [
+        120.0,
+        0.0
+      ],
+      "ankle_roll": [
+        40.0,
+        0.0
+      ]
+    }
+  },
+  "randomization": true,
+  "num_envs": 128,
+  "actuators": [
+    {
+      "motor": "SETZ90-1FF-J",
+      "gains": [
+        {
+          "joint": "joint_right_hip_pitch",
+          "nominal_kp_kd": [
+            300.0,
+            2.0
+          ]
+        },
+        {
+          "joint": "joint_left_hip_pitch",
+          "nominal_kp_kd": [
+            300.0,
+            2.0
+          ]
+        }
+      ],
+      "draws": {
+        "motor_inertia": [
+          0.02282707765698433,
+          0.034130655229091644
+        ],
+        "coulomb_Nm": [
+          0.7137897610664368,
+          1.0679347515106201
+        ],
+        "viscous_Nms": [
+          0.09200478345155716,
+          0.13708792626857758
+        ]
+      },
+      "native_armature": [
+        0.02282707765698433,
+        0.034130655229091644
+      ]
+    },
+    {
+      "motor": "SETZ90-1FF-J",
+      "gains": [
+        {
+          "joint": "joint_right_hip_roll",
+          "nominal_kp_kd": [
+            200.0,
+            2.0
+          ]
+        },
+        {
+          "joint": "joint_left_hip_roll",
+          "nominal_kp_kd": [
+            200.0,
+            2.0
+          ]
+        }
+      ],
+      "draws": {
+        "motor_inertia": [
+          0.022799530997872353,
+          0.03413233160972595
+        ],
+        "coulomb_Nm": [
+          0.7142402529716492,
+          1.0692267417907715
+        ],
+        "viscous_Nms": [
+          0.09170876443386078,
+          0.13710536062717438
+        ]
+      },
+      "native_armature": [
+        0.022799530997872353,
+        0.03413233160972595
+      ]
+    },
+    {
+      "motor": "SETZ90-1FF-J",
+      "gains": [
+        {
+          "joint": "joint_right_knee_pitch",
+          "nominal_kp_kd": [
+            300.0,
+            2.0
+          ]
+        },
+        {
+          "joint": "joint_left_knee_pitch",
+          "nominal_kp_kd": [
+            300.0,
+            2.0
+          ]
+        }
+      ],
+      "draws": {
+        "motor_inertia": [
+          0.022864431142807007,
+          0.03404456749558449
+        ],
+        "coulomb_Nm": [
+          0.713161826133728,
+          1.0689847469329834
+        ],
+        "viscous_Nms": [
+          0.09160074591636658,
+          0.13729983568191528
+        ]
+      },
+      "native_armature": [
+        0.022864431142807007,
+        0.03404456749558449
+      ]
+    },
+    {
+      "motor": "SETZ70-1EB-J",
+      "gains": [
+        {
+          "joint": "joint_right_hip_yaw",
+          "nominal_kp_kd": [
+            200.0,
+            2.0
+          ]
+        },
+        {
+          "joint": "joint_left_hip_yaw",
+          "nominal_kp_kd": [
+            200.0,
+            2.0
+          ]
+        }
+      ],
+      "draws": {
+        "motor_inertia": [
+          0.006781504023820162,
+          0.01014003437012434
+        ],
+        "coulomb_Nm": [
+          0.39433616399765015,
+          0.589805006980896
+        ],
+        "viscous_Nms": [
+          0.013480424880981445,
+          0.020112523809075356
+        ]
+      },
+      "native_armature": [
+        0.006781504023820162,
+        0.01014003437012434
+      ]
+    },
+    {
+      "motor": "SETZ70-1EB-J",
+      "gains": [
+        {
+          "joint": "joint_right_ankle_pitch",
+          "nominal_kp_kd": [
+            120.0,
+            0.0
+          ]
+        },
+        {
+          "joint": "joint_right_ankle_roll",
+          "nominal_kp_kd": [
+            40.0,
+            0.0
+          ]
+        },
+        {
+          "joint": "joint_left_ankle_pitch",
+          "nominal_kp_kd": [
+            120.0,
+            0.0
+          ]
+        },
+        {
+          "joint": "joint_left_ankle_roll",
+          "nominal_kp_kd": [
+            40.0,
+            0.0
+          ]
+        }
+      ],
+      "draws": {
+        "motor_inertia": [
+          0.006778063252568245,
+          0.0101549057289958
+        ],
+        "coulomb_Nm": [
+          0.39408332109451294,
+          0.5907761454582214
+        ],
+        "viscous_Nms": [
+          0.013426922261714935,
+          0.020112067461013794
+        ],
+        "transmission": {
+          "ratio": [
+            0.9701897501945496,
+            1.0298545360565186
+          ],
+          "strength": [
+            0.9000630974769592,
+            0.999978244304657
+          ],
+          "response_time": [
+            4.716350758826593e-06,
+            0.004999456461519003
+          ]
+        }
+      },
+      "native_armature": [
+        0.0015166867524385452,
+        0.020438723266124725
+      ]
+    }
+  ]
+}

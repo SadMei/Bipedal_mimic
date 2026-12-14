@@ -1,0 +1,134 @@
+{
+  "repo": "Bipedal_mimic",
+  "condition": "g1_preview_unnormalized_mlp",
+  "source_run": "checkpoints/preview",
+  "iteration": 10000,
+  "status": "historical_latest_available",
+  "directory": "checkpoints/latest/g1_preview_unnormalized_mlp",
+  "policy_source": "checkpoints/preview/policy_10000.pt",
+  "world_source": "checkpoints/preview/world_model_10000.pt",
+  "export_kind": "mimic",
+  "onnx_validation": {
+    "inputs": {
+      "history": [
+        "batch",
+        10,
+        93
+      ],
+      "reference_features": [
+        "batch",
+        2680
+      ]
+    },
+    "outputs": {
+      "action": [
+        "batch",
+        29
+      ]
+    },
+    "onnx_checker": true,
+    "finite_inference": true,
+    "torch_max_abs_error": 5.0067901611328125e-06
+  },
+  "config": {
+    "seed": 0,
+    "num_envs": 4096,
+    "capacity": 1000,
+    "warmup_steps": 32,
+    "wm_only_iters": 0,
+    "collect_steps": 5,
+    "updates_per_collect": 2,
+    "wm_batches": 10,
+    "wm_batch_size": 2048,
+    "policy_batch_size": 4096,
+    "horizon": 32,
+    "critic_epochs": 5,
+    "critic_minibatches": 4,
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "action_noise": 0.1,
+    "episode_length_s": 10.0,
+    "world_dims": [
+      2048,
+      2048,
+      2048
+    ],
+    "actor_dims": [
+      2048,
+      1024,
+      512,
+      256
+    ],
+    "critic_dims": [
+      256,
+      128
+    ],
+    "clips": [],
+    "termination_mode": "learned",
+    "relative_orientation": false,
+    "diagnostics_batch_size": 64,
+    "compile": false,
+    "amp": "none",
+    "reference_dim": 2680
+  },
+  "physics": {
+    "physics_protocol_version": 2,
+    "self_collisions": false,
+    "training_reset_noise": {
+      "position_m": [
+        0.05,
+        0.05,
+        0.01
+      ],
+      "rotation_vector_rad": [
+        0.1,
+        0.1,
+        0.2
+      ],
+      "linear_velocity_m_s": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "angular_velocity_rad_s": [
+        0.52,
+        0.52,
+        0.78
+      ],
+      "joint_position_rad": 0.1
+    },
+    "randomization_schedule": {
+      "foot_friction": "startup",
+      "torso_com": "startup",
+      "encoder_bias": "reset"
+    },
+    "nconmax": 128,
+    "njmax": 1024,
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "solver_iterations": 10
+  },
+  "robot": "g1_29dof",
+  "training_resume_available": false,
+  "artifacts": [
+    {
+      "path": "checkpoints/latest/g1_preview_unnormalized_mlp/policy.onnx",
+      "role": "actor_onnx",
+      "size_bytes": 51955681,
+      "sha256": "e642a130aaf72cef1473cc0bcaf5d225e2f3aeccc8d07f5e498fe0afa73c322b"
+    },
+    {
+      "path": "checkpoints/preview/policy_10000.pt",
+      "role": "actor_weights",
+      "size_bytes": 51967396,
+      "sha256": "eddabf5ebcbcf81d637d9ad320daeda192587f23ab527b58e4dcd5c992a6cdef"
+    },
+    {
+      "path": "checkpoints/preview/world_model_10000.pt",
+      "role": "world_model_weights",
+      "size_bytes": 35258161,
+      "sha256": "39247b4ea0b454450b524240cd3c8f097a16b15503bbda8cb0621ccd2921e23b"
+    }
+  ]
+}

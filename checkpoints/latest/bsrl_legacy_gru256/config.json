@@ -1,0 +1,135 @@
+{
+  "config": {
+    "seed": 0,
+    "num_envs": 128,
+    "capacity": 256,
+    "warmup_steps": 32,
+    "wm_only_iters": 0,
+    "collect_steps": 5,
+    "updates_per_collect": 2,
+    "wm_batches": 10,
+    "wm_batch_size": 128,
+    "policy_batch_size": 128,
+    "horizon": 32,
+    "critic_epochs": 5,
+    "critic_minibatches": 4,
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "action_noise": 0.1,
+    "episode_length_s": 10.0,
+    "world_dims": [
+      128
+    ],
+    "actor_dims": [
+      2048,
+      1024,
+      512,
+      256
+    ],
+    "critic_dims": [
+      256,
+      128
+    ],
+    "clips": [],
+    "termination_mode": "learned",
+    "relative_orientation": false,
+    "motion_anchor_ori_b": true,
+    "diagnostics_batch_size": 64,
+    "compile": false,
+    "amp": "none",
+    "reference_dim": 1290,
+    "actor_input_normalization": true,
+    "critic_input_normalization": true,
+    "world_prediction": "state_delta",
+    "world_model_normalization": true,
+    "world_model_type": "gru",
+    "world_history_length": 32,
+    "world_gru_hidden_size": 256,
+    "world_gru_layers": 2,
+    "robot": "bsrl_12dof"
+  },
+  "total_iterations": 30000,
+  "device": "cuda:0",
+  "manifest": "/root/autodl-tmp/Bipedal_mimic/src/assets/motions/bsrl/lafan1_npz/manifest.json",
+  "manifest_sha256": "aa147869f7ecd5a042eff1ce0b8f15528eb71759d282bbcb6fd604ab892e0fc2",
+  "runtime": {
+    "torch": "2.14.1",
+    "mujoco": "3.16.0",
+    "mujoco-warp": "3.8.1",
+    "warp-lang": "1.12.0"
+  },
+  "robot_signature": "c742cdd94add77bfaf1baaf4a6145ba8b7680d3467f2da7318172ac078b6c2a6",
+  "reference_schema": "full_body_129_bsrl_v1",
+  "execution": {
+    "compiled": false,
+    "mlp_precision": "none",
+    "physics_precision": "fp32"
+  },
+  "simulation": {
+    "physics_protocol_version": 3,
+    "ankle_topology": "serial",
+    "self_collisions": true,
+    "training_reset_noise": {
+      "position_m": [
+        0.05,
+        0.05,
+        0.01
+      ],
+      "rotation_vector_rad": [
+        0.1,
+        0.1,
+        0.2
+      ],
+      "linear_velocity_m_s": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "angular_velocity_rad_s": [
+        0.52,
+        0.52,
+        0.78
+      ],
+      "joint_position_rad": 0.1
+    },
+    "randomization_schedule": {
+      "physics_material": "reset",
+      "joint_default_pos": "startup",
+      "base_com": "startup",
+      "actuator_gains": "startup",
+      "body_mass_and_inertia": "startup",
+      "joint_armature": "startup",
+      "joint_friction": "startup",
+      "actuator_delay": "reset",
+      "push_xy": "interval_5s"
+    },
+    "action_scale": 0.25,
+    "actuator_delay_physics_steps": [
+      0,
+      4
+    ],
+    "motors": {
+      "large": {
+        "peak_torque_nm": 216.0,
+        "peak_speed_rad_s": 15.132004614790837,
+        "peak_power_w": 1050.0
+      },
+      "small": {
+        "peak_torque_nm": 112.0,
+        "peak_speed_rad_s": 26.17993877991494,
+        "peak_power_w": 1250.0
+      }
+    },
+    "nconmax": 128,
+    "njmax": 1024,
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "solver_iterations": 10
+  },
+  "evaluation_limit": null,
+  "evaluation_max_envs": 40,
+  "full_checkpoint_interval": 0,
+  "best_checkpoint_selection": "successes_then_normalized_return",
+  "resume": null
+}

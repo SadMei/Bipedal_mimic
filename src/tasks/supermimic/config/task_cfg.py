@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .morphology import robot_layout
+from .physics_cfg import validate_physics_profile
 
 DEFAULT_MANIFEST = (
   Path(__file__).resolve().parents[3] / "assets/motions/g1/lafan1_npz/manifest.json"
@@ -51,6 +52,7 @@ class FoundationConfig:
   reset_noise: bool = False
   terminate_on_failure: bool = True
   robot: str = "g1_29dof"
+  physics_profile: str = "legacy"
   motion: Path | None = None
   motion_dir: Path | None = None
 
@@ -65,6 +67,7 @@ class FoundationConfig:
     return robot_layout(self.robot)
 
   def __post_init__(self):
+    validate_physics_profile(self.robot, self.physics_profile)
     if sum(value is not None for value in (self.manifest, self.motion, self.motion_dir)) > 1:
       raise ValueError("Select exactly one motion source")
     if self.manifest is None and self.motion is None and self.motion_dir is None:

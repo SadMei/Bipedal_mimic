@@ -4,7 +4,6 @@ import math
 
 import torch
 
-from ..models.execution import run_mlp
 from ..models.world_model import state_errors
 
 ERROR_NAMES = (
@@ -211,26 +210,18 @@ class WorldModelFuturePreview(WorldModelPlayback):
     }
     goals = self.actor.reference_features(windows, self.actor.default_q)
     # References do not depend on imagined states: encode the whole window once.
-    latents = run_mlp(self.actor.encoder, goals, self.actor.amp).tanh()
+    # Use the actor API so checkpoint goal/observation normalization is retained.
+    latents = self.actor.encode_motion(goals)
     state, history = self.actual.clone(), self.history.clone()
     world_history = (
       self.real_world_history.clone() if getattr(self.model, "recurrent", False) else None
     )
     states = [state]
     for step in range(steps):
+      action = self._executed(self.actor.decode(history, latents[:, step]))
       if getattr(self.model, "recurrent", False):
-        action = self._executed(self.actor.forward_features(history, goals[:, step]))
         state, world_history = self.model.step(state, action, self.context, world_history)
       else:
-        action = self._executed(
-          run_mlp(
-            self.actor.decoder,
-            torch.cat(
-              (latents[:, step], (history / self.actor.observation_scale).flatten(-2)), -1
-            ),
-            self.actor.amp,
-          )
-        )
         state = self.model(state, action, self.context)
       observation = self.model.kinematics.observation(
         state,

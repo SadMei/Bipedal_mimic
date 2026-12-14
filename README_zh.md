@@ -1,5 +1,8 @@
 # SuperMimic Mjlab
 
+最新模型（2026-12-14）：[按训练条件分别保存的 ONNX／PT 与下载说明](checkpoints/README.md)。权重使用 Git LFS；各条件只发布最新保存点，历史 G1 与 BSRL 结果分别标注。
+
+
 [English](README.md) | 简体中文
 
 ## 内容目录
@@ -54,6 +57,14 @@ source .venv/bin/activate
 ```
 
 依赖和 GPU 检查见[安装说明](doc/setup_zh.md)。
+
+服务器迁移说明（2026-12-06）：本机 NVIDIA 驱动为 570.124.04，PyPI 默认的
+PyTorch 2.14.1 CUDA 13 构建无法使用 GPU。`pyproject.toml` 和 `uv.lock` 已为
+Linux x86_64 指定官方 CUDA 12.6 构建，保留 PyTorch 2.14.1、MuJoCo 3.16.0、
+mujoco-warp 3.8.1、Warp 1.12.0 和 mjlab 1.2.0。已有环境需要按锁文件恢复时，
+先 `source ./env.sh`，再运行 `uv sync --locked --inexact --extra comparison`；
+`--inexact` 保留本机额外安装的数据处理工具。正常训练直接使用 `run_lafan.sh`，
+不需要重新安装或重新生成 LAFAN 数据。
 
 ## 代码结构
 
@@ -378,3 +389,80 @@ python scripts/train_supermimic.py \
 - [在线训练与评估协议](doc/supermimic_online_zh.md)
 
 独立采集和模型训练入口用于诊断及离线实验，在线训练可以直接从头开始。
+
+## 可选 EnLNN-GRU 实验
+
+新增独立的 `--world-model-type enlnn_gru`，用于 BSRL 的能量结构与 GRU 混合世界模型
+实验；默认 MLP 和已有 GRU 路径不变。结构边界、等参数配置、预测基准和恢复方式见
+[实验说明](doc/enlnn_experiment_zh.md)。
+
+## BSRL：AMP 9 月 28 日 R2 环境配置
+
+`--physics-profile amp_r2` 为独立可选配置，只支持 `bsrl_12dof`。
+旧 checkpoint 未记录该字段时按 `legacy` 加载；原 MLP/GRU/EnLNN 实验的环境默认值不变。
+R2 配置采用髋 yaw/roll `200/2`、髋 pitch/膝 `300/2`、踝 pitch `120/0`、
+踝 roll `40/0` 的 PD，动作缩放 `0.1`，解析并联踝电机侧耦合限幅。
+传动比例 `0.97–1.03`、强度 `0.9–1.0`、响应时间 `0–5 ms` 在启动时随机化；
+推扰每 `2.5–5 s`，XY `±0.3 m/s`、yaw `±0.2 rad/s`。
+控制周期为 20 ms，物理周期为 5 ms；大电机、hip yaw 和并联踝分别采样 0–4 物理步延迟。
+目标零偏只改变控制/观测偏置，保持 CAD 机械零位；该偏置写入世界模型 context，
+使仿真观测和可微观测解码一致。踝关节不再叠加独立的 112 N·m 电机峰值限幅。
+
+普通 MLP（2048×3）、LAFAN 40 段、30,000 轮启动示例：
+
+```bash
+tmux new-session -d -s mimic-bsrl-r2-mlp-30000 \
+  'bash scripts/train_r2_bsrl_mlp.sh lafan_bsrl_r2_mlp_30000_UNIQUE'
+```
+
+运行名必须唯一。日志位于 `../.setup/logs/`，代码快照及文件哈希位于
+`../.setup/run_sources/<运行名>/`，checkpoint 位于 `outputs/<运行名>/`。
+每 1000 轮保存和评估，结束后自动导出 best/last Actor ONNX 及物理参数 JSON。
+可另运行 `scripts/monitor_training.py --run-dir outputs/<运行名>
+--exit-file ../.setup/logs/<运行名>.exit_code` 写入 TensorBoard 和 `monitor_status.json`。
+`scripts/validate_r2_physics.py --output <报告.json>` 检查实际 MuJoCo/Warp 的传动、
+限幅、延迟、偏置、随机化和部分复位；`tests/test_r2_physics.py` 包含 AMP 源码数值对照。
+
+这次对齐使用 R2 代码中可核查的控制与传动参数，保留 Mimic 跟踪任务、参考帧复位和 LAFAN 数据。
+原 R2 冻结 YAML/权重及 ACCAD34 数据在本机缺失，且 Isaac 与 MuJoCo 的接触求解不同，
+因此不宣称完整复现历史 AMP。11 月电机辨识方案 C 的惯量/摩擦尚未应用到该配置：
+现有力矩已按 N·m 建模，不能再次整体乘 √2；112/216 N·m 峰值包络和 0.01 kg·m² armature
+保留为历史基线。后续应用标定应另设物理版本，不能直接把电机组件惯量/摩擦填入并联踝 pitch/roll。
+
+## BSRL：R2 + 方案 C 电机辨识（2026-12-11）
+
+独立配置 `--physics-profile amp_r2_calibrated` 对齐 AMP 的
+`scheme_c_dr_localreset_20261208`。`legacy` 和 `amp_r2` 保留原行为。
+Z90 用于 hip pitch、hip roll、knee pitch；Z70 用于 hip yaw 和四个并联踝电机。
+
+| 电机 | 输出端惯量 kg·m² | 库仑摩擦 N·m | 黏性摩擦 N·m·s/rad |
+| --- | ---: | ---: | ---: |
+| Z70 | 0.00846365 | 0.492394 | 0.01677001 |
+| Z90 | 0.02844967 | 0.891132 | 0.11444466 |
+
+三个参数分别在启动时按电机、环境独立采样辨识值的 0.8–1.2 倍，复位时保持。
+这些输出端数值已含 √2，不再乘减速比。摩擦为
+`-c*tanh(output_velocity/0.1)-b*output_velocity`，位于驱动力矩限幅之后；
+MuJoCo 原生关节 frictionloss/damping 清零，避免重复。
+并联踝摩擦用当前真实雅可比反投影；电机惯量先随机化，再取
+`J_ref.T diag(Jout) J_ref` 的对角线，参考 pitch=-0.2、roll=0，包含传动比例随机化。
+这是与 AMP 一致的参考姿态近似，未包含惯量非对角项、姿态变化或真实闭链动力学。
+R2 PD、0.1 动作缩放、传动误差、延迟、推扰和电机峰值包络继续使用。
+
+有限的踝不可达/奇异异常会锁存首次物理输入，在剩余控制子步关闭该环境双踝力矩，
+以真实终止标志结束并重置对应 episode，其余环境继续。NaN/Inf 或电机限幅不变量
+被破坏则停止训练。首次证据写入运行目录 `ankle_diagnostics/`；评估证据单独保存。
+实际采样范围和原生惯量回读验证写入 `calibration_audit.json`，物理版本写入 checkpoint。
+
+```bash
+tmux new-session -d -s mimic-bsrl-r2-calibrated-mlp-30000 \
+  'bash scripts/train_r2_calibrated_bsrl_mlp.sh lafan_bsrl_r2_calibrated_mlp_30000_UNIQUE'
+```
+
+该入口为从头训练的普通 MLP（2048×3），128 并行环境、同一套 LAFAN 40 段、seed=0，
+训练 30,000 轮，每 1000 轮评估并保留 Actor/WM 权重，保留可续训 `last.pt`。
+监控入口同上，另记录累计踝故障次数和剩余磁盘空间。
+运行 `scripts/validate_r2_physics.py --physics-profile amp_r2_calibrated --output <报告.json>`
+检查真实 GPU 物理、随机化、部分复位及故障注入；纯物理测试使用
+`python -m unittest tests.test_calibrated_physics tests.test_r2_physics`。
+复制的 AMP 纯 Torch 核心及适配范围见 `src/tasks/supermimic/models/calibration_provenance.json`。

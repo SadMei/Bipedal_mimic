@@ -1,0 +1,34 @@
+{
+  "source_repository": "https://github.com/SadMei/Bipedal_AMP",
+  "source_commit": "899fb2a125e09944c0704524f4ac135ba9080d18",
+  "source_profile": "scheme_c_dr_localreset_20261208",
+  "mimic_physics_profile": "amp_r2_calibrated",
+  "files": {
+    "motor_calibration.py": {
+      "source": "bsrl_motor_calibration.py",
+      "source_sha256": "4a4e5858581b80a6e3be9b4b2d9f4ecf37f2352f78dfb43e596fdd3fff5ac22e",
+      "local_sha256": "4a4e5858581b80a6e3be9b4b2d9f4ecf37f2352f78dfb43e596fdd3fff5ac22e"
+    },
+    "calibrated_ankle_faults.py": {
+      "source": "bsrl_ankle_faults.py",
+      "source_sha256": "2d82c9c1a29ab32342f1518e1338335ffc7a258d5bfd60bc85240c3f36d0c71d",
+      "local_sha256": "6388a4d5535f10c7526c570830c5e5fa49e3ebb698e130c7828e286d030d6150"
+    },
+    "calibrated_ankle_transmission.py": {
+      "source": "bsrl_ankle_transmission.py",
+      "source_sha256": "b0cb99b386e9532d72b54ba3b7b8705042a11ec6f0c32a8c713546a1ba2791df",
+      "local_sha256": "031e08f772c528599d036e38551837774bdc19a8e6023e7c21b5414cb4ecadc9"
+    },
+    "r2_ankle_geometry.py": {
+      "source": "bsrl_closed_ankle_geometry.py",
+      "source_sha256": "91ac21969225068f4b041633015ff7abe3b10bf2cf714e62d63b02bb05c6b013",
+      "local_sha256": "91ac21969225068f4b041633015ff7abe3b10bf2cf714e62d63b02bb05c6b013"
+    }
+  },
+  "adaptations": {
+    "motor_calibration.py": "unchanged",
+    "calibrated_ankle_faults.py": "tracker unchanged; Isaac environment termination omitted and integrated in SuperMimicEnv",
+    "calibrated_ankle_transmission.py": "relative geometry import only",
+    "r2_ankle_geometry.py": "unchanged from existing R2 copy"
+  }
+}

@@ -13,6 +13,7 @@ from mjlab.utils.os import update_assets
 from mjlab.utils.spec_config import CollisionCfg
 
 from .morphology import robot_layout
+from .physics_cfg import CALIBRATED_PROFILE, R2_PD, validate_physics_profile
 from ..models.power_limited_actuator import PowerLimitedPdActuatorCfg
 from ..models.closed_ankle import ClosedAnkleActuatorCfg
 
@@ -177,7 +178,7 @@ def _bsrl_motor(
 
 
 def get_bsrl_robot_cfg() -> EntityCfg:
-  """BSRL dynamics copied from the successful Bipedal_AMP configuration."""
+  """Legacy serial BSRL dynamics retained for existing checkpoints."""
   large = (
     _bsrl_motor(
       ("joint_.*_hip_pitch",), 150.0, 2.0,
@@ -312,8 +313,78 @@ def get_bsrl_closed_robot_cfg() -> EntityCfg:
       ),
     ),
   )
-def get_supermimic_robot_cfg(robot: str = "g1_29dof"):
+def get_bsrl_r2_spec() -> mujoco.MjSpec:
+  spec = get_bsrl_spec()
+  for joint in spec.joints:
+    if joint.name.startswith("joint_") and "ankle" in joint.name:
+      # The imported serial XML has joint-side 112 Nm caps. R2 limits motors
+      # before backprojection; joint torque can legitimately exceed 112 Nm.
+      joint.actfrclimited = False
+  return spec
+
+
+def get_bsrl_r2_robot_cfg() -> EntityCfg:
+  from ..models.reduced_ankle import PhysicsStepDelayedActuatorCfg, ReducedAnkleActuatorCfg
+
+  cfg = get_bsrl_robot_cfg()
+  cfg.spec_fn = get_bsrl_r2_spec
+  actuators = []
+  for actuator in cfg.articulation.actuators:
+    base = actuator.base_cfg
+    axis = base.target_names_expr[0].removeprefix("joint_.*_")
+    if axis.startswith("ankle"):
+      continue
+    base.stiffness, base.damping = R2_PD[axis]
+    actuators.append(PhysicsStepDelayedActuatorCfg(
+      base_cfg=base, delay_target=("position", "velocity", "effort"),
+      delay_min_lag=0, delay_max_lag=4, delay_hold_prob=1.0, delay_update_period=0))
+  actuators.append(PhysicsStepDelayedActuatorCfg(
+    base_cfg=ReducedAnkleActuatorCfg(
+      target_names_expr=("joint_.*_ankle_(pitch|roll)",),
+      stiffness=0.0, damping=0.0, effort_limit=1e9, armature=0.01),
+    delay_target=("position", "velocity", "effort"),
+    delay_min_lag=0, delay_max_lag=4, delay_hold_prob=1.0, delay_update_period=0))
+  cfg.articulation.actuators = tuple(actuators)
+  return cfg
+
+
+def get_bsrl_calibrated_spec() -> mujoco.MjSpec:
+  spec = get_bsrl_r2_spec()
+  for joint in spec.joints:
+    if joint.name.startswith("joint_"):
+      joint.actfrclimited = False
+      joint.damping[:] = 0.0
+      joint.frictionloss = 0.0
+  return spec
+
+
+def get_bsrl_calibrated_robot_cfg() -> EntityCfg:
+  from ..models.calibrated_actuator import CalibratedMotorActuatorCfg, CalibratedAnkleActuatorCfg
+  from ..models.motor_calibration import motor_for_joint
+  cfg = get_bsrl_r2_robot_cfg()
+  cfg.spec_fn = get_bsrl_calibrated_spec
+  for wrapper in cfg.articulation.actuators:
+    base = wrapper.base_cfg
+    if "ankle" in base.target_names_expr[0]:
+      wrapper.base_cfg = CalibratedAnkleActuatorCfg(
+        target_names_expr=base.target_names_expr, stiffness=0., damping=0.,
+        effort_limit=1e9, armature=0., frictionloss=0.)
+    else:
+      motor = motor_for_joint(base.target_names_expr[0])
+      wrapper.base_cfg = CalibratedMotorActuatorCfg(
+        target_names_expr=base.target_names_expr, stiffness=base.stiffness, damping=base.damping,
+        effort_limit=motor.peak_torque, velocity_limit=motor.peak_speed, peak_power=motor.peak_power,
+        armature=motor.inertia, frictionloss=0., coulomb=motor.coulomb, viscous=motor.viscous)
+  return cfg
+
+
+def get_supermimic_robot_cfg(robot: str = "g1_29dof", physics_profile: str = "legacy"):
   """Retain full-body ground contacts while disabling robot self contacts."""
+  validate_physics_profile(robot, physics_profile)
+  if physics_profile == CALIBRATED_PROFILE:
+    return get_bsrl_calibrated_robot_cfg()
+  if physics_profile == "amp_r2":
+    return get_bsrl_r2_robot_cfg()
   if robot == "bsrl_12dof":
     return get_bsrl_robot_cfg()
   if robot == "bsrl_closed_ankle":

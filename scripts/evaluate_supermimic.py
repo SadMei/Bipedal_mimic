@@ -220,6 +220,7 @@ def main(*, playback=False):
     parser.error(str(error))
   config = FoundationConfig(
     robot=args.robot,
+    physics_profile=saved["config"].get("physics_profile", "legacy") if saved else "legacy",
     manifest=args.manifest,
     motion=args.motion,
     motion_dir=args.motion_dir,

@@ -77,6 +77,7 @@ def training_config(saved: dict) -> dict:
     raise ValueError(f"Unsupported training reference schema {schema!r}")
   config = {
     "robot": "g1_29dof",
+    "physics_profile": "legacy",
     "wm_only_iters": 0,
     "compile": False,
     "amp": "none",
@@ -89,6 +90,9 @@ def training_config(saved: dict) -> dict:
     "world_history_length": 32,
     "world_gru_hidden_size": 256,
     "world_gru_layers": 2,
+    "enlnn_energy_weight": 0.2,
+    "enlnn_residual_weight": 1e-4,
+    "enlnn_anchor_weight": 1e-4,
     "motion_anchor_ori_b": False,
     **saved["config"],
   }

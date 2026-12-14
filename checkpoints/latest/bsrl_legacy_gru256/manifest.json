@@ -1,0 +1,173 @@
+{
+  "repo": "Bipedal_mimic",
+  "condition": "bsrl_legacy_gru256",
+  "source_run": "outputs/lafan_bsrl_gru_30000_20261123T063707Z",
+  "iteration": 30000,
+  "status": "completed_30000",
+  "directory": "checkpoints/latest/bsrl_legacy_gru256",
+  "policy_source": "outputs/lafan_bsrl_gru_30000_20261123T063707Z/policy_iteration_030000.pt",
+  "world_source": "outputs/lafan_bsrl_gru_30000_20261123T063707Z/world_model_iteration_030000.pt",
+  "training_source": "outputs/lafan_bsrl_gru_30000_20261123T063707Z/last.pt",
+  "export_kind": "mimic",
+  "onnx_validation": {
+    "inputs": {
+      "history": [
+        "batch",
+        10,
+        48
+      ],
+      "reference_features": [
+        "batch",
+        1290
+      ]
+    },
+    "outputs": {
+      "action": [
+        "batch",
+        12
+      ]
+    },
+    "onnx_checker": true,
+    "finite_inference": true,
+    "torch_max_abs_error": 9.5367431640625e-07
+  },
+  "config": {
+    "seed": 0,
+    "num_envs": 128,
+    "capacity": 256,
+    "warmup_steps": 32,
+    "wm_only_iters": 0,
+    "collect_steps": 5,
+    "updates_per_collect": 2,
+    "wm_batches": 10,
+    "wm_batch_size": 128,
+    "policy_batch_size": 128,
+    "horizon": 32,
+    "critic_epochs": 5,
+    "critic_minibatches": 4,
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "action_noise": 0.1,
+    "episode_length_s": 10.0,
+    "world_dims": [
+      128
+    ],
+    "actor_dims": [
+      2048,
+      1024,
+      512,
+      256
+    ],
+    "critic_dims": [
+      256,
+      128
+    ],
+    "clips": [],
+    "termination_mode": "learned",
+    "relative_orientation": false,
+    "motion_anchor_ori_b": true,
+    "diagnostics_batch_size": 64,
+    "compile": false,
+    "amp": "none",
+    "reference_dim": 1290,
+    "actor_input_normalization": true,
+    "critic_input_normalization": true,
+    "world_prediction": "state_delta",
+    "world_model_normalization": true,
+    "world_model_type": "gru",
+    "world_history_length": 32,
+    "world_gru_hidden_size": 256,
+    "world_gru_layers": 2,
+    "robot": "bsrl_12dof"
+  },
+  "physics": {
+    "physics_protocol_version": 3,
+    "ankle_topology": "serial",
+    "self_collisions": true,
+    "training_reset_noise": {
+      "position_m": [
+        0.05,
+        0.05,
+        0.01
+      ],
+      "rotation_vector_rad": [
+        0.1,
+        0.1,
+        0.2
+      ],
+      "linear_velocity_m_s": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "angular_velocity_rad_s": [
+        0.52,
+        0.52,
+        0.78
+      ],
+      "joint_position_rad": 0.1
+    },
+    "randomization_schedule": {
+      "physics_material": "reset",
+      "joint_default_pos": "startup",
+      "base_com": "startup",
+      "actuator_gains": "startup",
+      "body_mass_and_inertia": "startup",
+      "joint_armature": "startup",
+      "joint_friction": "startup",
+      "actuator_delay": "reset",
+      "push_xy": "interval_5s"
+    },
+    "action_scale": 0.25,
+    "actuator_delay_physics_steps": [
+      0,
+      4
+    ],
+    "motors": {
+      "large": {
+        "peak_torque_nm": 216.0,
+        "peak_speed_rad_s": 15.132004614790837,
+        "peak_power_w": 1050.0
+      },
+      "small": {
+        "peak_torque_nm": 112.0,
+        "peak_speed_rad_s": 26.17993877991494,
+        "peak_power_w": 1250.0
+      }
+    },
+    "nconmax": 128,
+    "njmax": 1024,
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "solver_iterations": 10
+  },
+  "robot": "bsrl_12dof",
+  "training_checkpoint_matches_lightweight_weights": true,
+  "artifacts": [
+    {
+      "path": "checkpoints/latest/bsrl_legacy_gru256/policy.onnx",
+      "role": "actor_onnx",
+      "size_bytes": 36875615,
+      "sha256": "356978e15f9627663d1826430a303062153d27fd5795c89268a516bb9fe0b849"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_legacy_gru256/policy.pt",
+      "role": "actor_weights",
+      "size_bytes": 36903845,
+      "sha256": "d835194334f757bf657e2a4592e4c9d23b422e002b0e9c6ab4b497a615e04976"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_legacy_gru256/world_model.pt",
+      "role": "world_model_weights",
+      "size_bytes": 2756217,
+      "sha256": "92badda1478044cdebfee62d902ce37c219fb109e6ceacc40ed2a9836900bbf1"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_legacy_gru256/training.pt",
+      "role": "training_resume",
+      "size_bytes": 170072711,
+      "sha256": "eaac8dbceacea461aaf62da115a60a0daee56d689818df6f776c9fbe4b4c7bd6"
+    }
+  ]
+}

@@ -1,0 +1,920 @@
+{
+  "seed": 0,
+  "evaluation_num_envs": 40,
+  "termination_enabled": true,
+  "evaluation_mode": "standard",
+  "motions": [
+    {
+      "motion": "dance1_subject1",
+      "steps": 5340,
+      "expected_steps": 6573,
+      "completion": 0.8124144226380648,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 5340,
+      "detected_failure_reasons": [
+        "tilt_failure"
+      ],
+      "failure_reason": "tilt_failure",
+      "evaluation_limited": false,
+      "return": 418.7472527390346,
+      "normalized_return": 0.6370717370135928,
+      "mean_errors": {
+        "body_position_error": 0.052242714376624824,
+        "body_orientation_error": 0.12738140084561003,
+        "root_position_error": 2.3159513783761936,
+        "root_orientation_error": 0.08397083518089646
+      }
+    },
+    {
+      "motion": "dance1_subject2",
+      "steps": 4792,
+      "expected_steps": 6573,
+      "completion": 0.7290430549216492,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 4792,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 362.7443399950862,
+      "normalized_return": 0.5518702875324603,
+      "mean_errors": {
+        "body_position_error": 0.06201233925221671,
+        "body_orientation_error": 0.148102932681527,
+        "root_position_error": 1.991994771426842,
+        "root_orientation_error": 0.10724058405975057
+      }
+    },
+    {
+      "motion": "dance1_subject3",
+      "steps": 6573,
+      "expected_steps": 6573,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 569.4205614700913,
+      "normalized_return": 0.8663023907958182,
+      "mean_errors": {
+        "body_position_error": 0.04428159696696516,
+        "body_orientation_error": 0.10720730413595336,
+        "root_position_error": 0.44078809371828837,
+        "root_orientation_error": 0.06483787226107549
+      }
+    },
+    {
+      "motion": "dance2_subject1",
+      "steps": 5496,
+      "expected_steps": 11283,
+      "completion": 0.48710449348577506,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 5496,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 414.63491367723327,
+      "normalized_return": 0.36748640758418266,
+      "mean_errors": {
+        "body_position_error": 0.06392838469334693,
+        "body_orientation_error": 0.14718383528852058,
+        "root_position_error": 0.6736950812154655,
+        "root_orientation_error": 0.10173445691542159
+      }
+    },
+    {
+      "motion": "dance2_subject2",
+      "steps": 11283,
+      "expected_steps": 11283,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 883.3350582264829,
+      "normalized_return": 0.7828902403850775,
+      "mean_errors": {
+        "body_position_error": 0.05412774976701314,
+        "body_orientation_error": 0.13644192908277836,
+        "root_position_error": 2.576068959687067,
+        "root_orientation_error": 0.08889029955800626
+      }
+    },
+    {
+      "motion": "dance2_subject3",
+      "steps": 11283,
+      "expected_steps": 11283,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 944.247022729367,
+      "normalized_return": 0.8368758510408287,
+      "mean_errors": {
+        "body_position_error": 0.04245808811496432,
+        "body_orientation_error": 0.0963639483120922,
+        "root_position_error": 1.820005715813572,
+        "root_orientation_error": 0.06319414904257487
+      }
+    },
+    {
+      "motion": "dance2_subject4",
+      "steps": 2963,
+      "expected_steps": 11283,
+      "completion": 0.2626074625542852,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 2963,
+      "detected_failure_reasons": [
+        "tilt_failure"
+      ],
+      "failure_reason": "tilt_failure",
+      "evaluation_limited": false,
+      "return": 239.70623645489104,
+      "normalized_return": 0.21244902637143584,
+      "mean_errors": {
+        "body_position_error": 0.05138970582828949,
+        "body_orientation_error": 0.11835823673283455,
+        "root_position_error": 0.4859164371248712,
+        "root_orientation_error": 0.0802829030272873
+      }
+    },
+    {
+      "motion": "dance2_subject5",
+      "steps": 6959,
+      "expected_steps": 11283,
+      "completion": 0.6167685899140299,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 6959,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 563.4552011298947,
+      "normalized_return": 0.4993842073295176,
+      "mean_errors": {
+        "body_position_error": 0.048937864889011896,
+        "body_orientation_error": 0.11619293561545464,
+        "root_position_error": 2.9224231139826866,
+        "root_orientation_error": 0.07446864773574877
+      }
+    },
+    {
+      "motion": "fallAndGetUp1_subject1",
+      "steps": 446,
+      "expected_steps": 8410,
+      "completion": 0.05303210463733651,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 446,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 34.068604841828346,
+      "normalized_return": 0.04050963714842847,
+      "mean_errors": {
+        "body_position_error": 0.10086944767935911,
+        "body_orientation_error": 0.4220375772315023,
+        "root_position_error": 0.13190800319671123,
+        "root_orientation_error": 0.30495851035250743
+      }
+    },
+    {
+      "motion": "fallAndGetUp1_subject4",
+      "steps": 486,
+      "expected_steps": 8410,
+      "completion": 0.05778834720570749,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 486,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 38.36987136863172,
+      "normalized_return": 0.04562410388660133,
+      "mean_errors": {
+        "body_position_error": 0.0847353193230559,
+        "body_orientation_error": 0.25309609931437566,
+        "root_position_error": 0.25490803888054187,
+        "root_orientation_error": 0.29742309590993227
+      }
+    },
+    {
+      "motion": "fallAndGetUp1_subject5",
+      "steps": 437,
+      "expected_steps": 8410,
+      "completion": 0.05196195005945303,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 437,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 38.55632155947387,
+      "normalized_return": 0.04584580447024242,
+      "mean_errors": {
+        "body_position_error": 0.050208539972657194,
+        "body_orientation_error": 0.13625181653884239,
+        "root_position_error": 0.08960159863979349,
+        "root_orientation_error": 0.11936609111768907
+      }
+    },
+    {
+      "motion": "fallAndGetUp2_subject2",
+      "steps": 749,
+      "expected_steps": 8195,
+      "completion": 0.09139719341061622,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 749,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 58.21559483371675,
+      "normalized_return": 0.07103794366530415,
+      "mean_errors": {
+        "body_position_error": 0.08959182614282778,
+        "body_orientation_error": 0.32041182157612136,
+        "root_position_error": 0.3367686123990992,
+        "root_orientation_error": 0.21186434706232854
+      }
+    },
+    {
+      "motion": "fallAndGetUp2_subject3",
+      "steps": 793,
+      "expected_steps": 8195,
+      "completion": 0.09676632092739475,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 793,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 64.66465122252703,
+      "normalized_return": 0.07890744505494451,
+      "mean_errors": {
+        "body_position_error": 0.07442447944299975,
+        "body_orientation_error": 0.28480383288702477,
+        "root_position_error": 0.15818044257424843,
+        "root_orientation_error": 0.22244635611669186
+      }
+    },
+    {
+      "motion": "fallAndGetUp3_subject1",
+      "steps": 484,
+      "expected_steps": 5108,
+      "completion": 0.0947533281127643,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 484,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 43.650904037989676,
+      "normalized_return": 0.08545595935393437,
+      "mean_errors": {
+        "body_position_error": 0.04309239424380266,
+        "body_orientation_error": 0.11292065091215628,
+        "root_position_error": 0.1060986891047344,
+        "root_orientation_error": 0.07953374105705764
+      }
+    },
+    {
+      "motion": "fight1_subject2",
+      "steps": 4563,
+      "expected_steps": 12243,
+      "completion": 0.372702768929184,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 4563,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 317.06076210783795,
+      "normalized_return": 0.25897309655136647,
+      "mean_errors": {
+        "body_position_error": 0.06350971246056573,
+        "body_orientation_error": 0.15659898843999145,
+        "root_position_error": 1.8432364547960933,
+        "root_orientation_error": 0.1092331552073958
+      }
+    },
+    {
+      "motion": "fight1_subject3",
+      "steps": 2262,
+      "expected_steps": 12243,
+      "completion": 0.18475863758882627,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 2262,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 171.75672018248588,
+      "normalized_return": 0.14028973305765408,
+      "mean_errors": {
+        "body_position_error": 0.052372542835539826,
+        "body_orientation_error": 0.13131204212066297,
+        "root_position_error": 0.6688584414575081,
+        "root_orientation_error": 0.09253338439913777
+      }
+    },
+    {
+      "motion": "fight1_subject5",
+      "steps": 12243,
+      "expected_steps": 12243,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 931.3932792391861,
+      "normalized_return": 0.7607557618550895,
+      "mean_errors": {
+        "body_position_error": 0.05659846564661126,
+        "body_orientation_error": 0.1329924759606328,
+        "root_position_error": 1.6241802500591422,
+        "root_orientation_error": 0.08601687159824377
+      }
+    },
+    {
+      "motion": "fightAndSports1_subject1",
+      "steps": 12256,
+      "expected_steps": 12256,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 890.2377508340869,
+      "normalized_return": 0.7263689220252014,
+      "mean_errors": {
+        "body_position_error": 0.06823508317905111,
+        "body_orientation_error": 0.15375484302415032,
+        "root_position_error": 3.4136335566068197,
+        "root_orientation_error": 0.10313484344549594
+      }
+    },
+    {
+      "motion": "fightAndSports1_subject4",
+      "steps": 12256,
+      "expected_steps": 12256,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 974.3852902749786,
+      "normalized_return": 0.7950271624306287,
+      "mean_errors": {
+        "body_position_error": 0.05771524297302895,
+        "body_orientation_error": 0.12306736827649871,
+        "root_position_error": 1.9749893547562567,
+        "root_orientation_error": 0.0795961306852519
+      }
+    },
+    {
+      "motion": "jumps1_subject1",
+      "steps": 12221,
+      "expected_steps": 12221,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 922.4695542851114,
+      "normalized_return": 0.754823299472311,
+      "mean_errors": {
+        "body_position_error": 0.05881914708954792,
+        "body_orientation_error": 0.1357994201188367,
+        "root_position_error": 2.1438511187658507,
+        "root_orientation_error": 0.08512288280585932
+      }
+    },
+    {
+      "motion": "jumps1_subject2",
+      "steps": 9571,
+      "expected_steps": 12221,
+      "completion": 0.7831601341952377,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 9571,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 739.4569786579814,
+      "normalized_return": 0.6050707623418552,
+      "mean_errors": {
+        "body_position_error": 0.06362799302956143,
+        "body_orientation_error": 0.13625580106752225,
+        "root_position_error": 1.1905397919764227,
+        "root_orientation_error": 0.08832434444901995
+      }
+    },
+    {
+      "motion": "jumps1_subject5",
+      "steps": 12221,
+      "expected_steps": 12221,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 905.4523263261653,
+      "normalized_return": 0.7408987205025491,
+      "mean_errors": {
+        "body_position_error": 0.07279009847272598,
+        "body_orientation_error": 0.16544675672021858,
+        "root_position_error": 3.21477230119051,
+        "root_orientation_error": 0.09579300697574056
+      }
+    },
+    {
+      "motion": "run1_subject2",
+      "steps": 11890,
+      "expected_steps": 11890,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 893.3127866872965,
+      "normalized_return": 0.7513143706369189,
+      "mean_errors": {
+        "body_position_error": 0.046780357546430736,
+        "body_orientation_error": 0.12085759924259429,
+        "root_position_error": 2.237971835463273,
+        "root_orientation_error": 0.08149116548754708
+      }
+    },
+    {
+      "motion": "run1_subject5",
+      "steps": 11890,
+      "expected_steps": 11890,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 838.0292882313952,
+      "normalized_return": 0.704818577150038,
+      "mean_errors": {
+        "body_position_error": 0.054713867935630094,
+        "body_orientation_error": 0.14008605301433422,
+        "root_position_error": 5.079494279795305,
+        "root_orientation_error": 0.09739991188991409
+      }
+    },
+    {
+      "motion": "run2_subject1",
+      "steps": 12240,
+      "expected_steps": 12240,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 884.8739137407392,
+      "normalized_return": 0.7229362040365517,
+      "mean_errors": {
+        "body_position_error": 0.05291735630983097,
+        "body_orientation_error": 0.13697718226204755,
+        "root_position_error": 1.7057666111773633,
+        "root_orientation_error": 0.09300726051166505
+      }
+    },
+    {
+      "motion": "run2_subject4",
+      "steps": 2274,
+      "expected_steps": 12240,
+      "completion": 0.1857843137254902,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 2274,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 167.56419647997245,
+      "normalized_return": 0.13689885333331084,
+      "mean_errors": {
+        "body_position_error": 0.054577476316538746,
+        "body_orientation_error": 0.12916801518145474,
+        "root_position_error": 0.6509295195093229,
+        "root_orientation_error": 0.08783605235539502
+      }
+    },
+    {
+      "motion": "sprint1_subject2",
+      "steps": 13655,
+      "expected_steps": 13655,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 1063.5111504290253,
+      "normalized_return": 0.7788437571798061,
+      "mean_errors": {
+        "body_position_error": 0.04471123913004285,
+        "body_orientation_error": 0.1054644162560319,
+        "root_position_error": 2.044063554051121,
+        "root_orientation_error": 0.07708993217534771
+      }
+    },
+    {
+      "motion": "sprint1_subject4",
+      "steps": 13655,
+      "expected_steps": 13655,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 1023.8756446470506,
+      "normalized_return": 0.7498173889762363,
+      "mean_errors": {
+        "body_position_error": 0.06835479236911084,
+        "body_orientation_error": 0.1224292219206227,
+        "root_position_error": 2.0186865283936264,
+        "root_orientation_error": 0.08745309166741193
+      }
+    },
+    {
+      "motion": "walk1_subject1",
+      "steps": 13065,
+      "expected_steps": 13065,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 1130.1326090693474,
+      "normalized_return": 0.8650077375195924,
+      "mean_errors": {
+        "body_position_error": 0.0402154042767065,
+        "body_orientation_error": 0.09293994673888116,
+        "root_position_error": 1.5797065942076673,
+        "root_orientation_error": 0.05151642053248165
+      }
+    },
+    {
+      "motion": "walk1_subject2",
+      "steps": 13065,
+      "expected_steps": 13065,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 1092.8667607530951,
+      "normalized_return": 0.8364843174535745,
+      "mean_errors": {
+        "body_position_error": 0.03427441191570488,
+        "body_orientation_error": 0.09264662619288105,
+        "root_position_error": 1.8148119314169973,
+        "root_orientation_error": 0.06282640386161983
+      }
+    },
+    {
+      "motion": "walk1_subject5",
+      "steps": 13065,
+      "expected_steps": 13065,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 1058.3454254828393,
+      "normalized_return": 0.8100615579661993,
+      "mean_errors": {
+        "body_position_error": 0.04118550539325382,
+        "body_orientation_error": 0.10542224202714247,
+        "root_position_error": 2.2433014149021004,
+        "root_orientation_error": 0.07503559063671679
+      }
+    },
+    {
+      "motion": "walk2_subject1",
+      "steps": 11908,
+      "expected_steps": 11908,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 979.9921942775836,
+      "normalized_return": 0.8229695954632043,
+      "mean_errors": {
+        "body_position_error": 0.047673124052951134,
+        "body_orientation_error": 0.10885614050748713,
+        "root_position_error": 1.8522255868219215,
+        "root_orientation_error": 0.07258661020260355
+      }
+    },
+    {
+      "motion": "walk2_subject3",
+      "steps": 10100,
+      "expected_steps": 11908,
+      "completion": 0.8481692979509573,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 10100,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 845.084804456681,
+      "normalized_return": 0.709678203272322,
+      "mean_errors": {
+        "body_position_error": 0.05431385998342112,
+        "body_orientation_error": 0.1267663258207169,
+        "root_position_error": 0.7082587329309784,
+        "root_orientation_error": 0.07866649214047501
+      }
+    },
+    {
+      "motion": "walk2_subject4",
+      "steps": 11908,
+      "expected_steps": 11908,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 1007.7311497312039,
+      "normalized_return": 0.8462639819711152,
+      "mean_errors": {
+        "body_position_error": 0.0439754380726202,
+        "body_orientation_error": 0.09135017711056041,
+        "root_position_error": 1.8543295341494757,
+        "root_orientation_error": 0.05694136250900842
+      }
+    },
+    {
+      "motion": "walk3_subject1",
+      "steps": 9346,
+      "expected_steps": 12330,
+      "completion": 0.7579886455798864,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 9346,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 802.084510024637,
+      "normalized_return": 0.6505146066704274,
+      "mean_errors": {
+        "body_position_error": 0.03989990909431204,
+        "body_orientation_error": 0.09086953145195745,
+        "root_position_error": 0.6797484731688405,
+        "root_orientation_error": 0.05674719525366705
+      }
+    },
+    {
+      "motion": "walk3_subject2",
+      "steps": 12330,
+      "expected_steps": 12330,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 1071.3323445022106,
+      "normalized_return": 0.8688826800504547,
+      "mean_errors": {
+        "body_position_error": 0.033489987007829465,
+        "body_orientation_error": 0.08519707398816931,
+        "root_position_error": 0.5317362539154893,
+        "root_orientation_error": 0.05401918395094397
+      }
+    },
+    {
+      "motion": "walk3_subject3",
+      "steps": 12238,
+      "expected_steps": 12330,
+      "completion": 0.9925385239253852,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 12238,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 1005.0158402472734,
+      "normalized_return": 0.8150980050667262,
+      "mean_errors": {
+        "body_position_error": 0.060149336909415776,
+        "body_orientation_error": 0.17512030482765828,
+        "root_position_error": 1.5145047711361843,
+        "root_orientation_error": 0.28188464294119536
+      }
+    },
+    {
+      "motion": "walk3_subject4",
+      "steps": 10844,
+      "expected_steps": 12330,
+      "completion": 0.8794809407948094,
+      "success": false,
+      "terminated": true,
+      "failure_detected": true,
+      "first_failure_step": 10844,
+      "detected_failure_reasons": [
+        "height_failure"
+      ],
+      "failure_reason": "height_failure",
+      "evaluation_limited": false,
+      "return": 903.6935734730214,
+      "normalized_return": 0.7329226062230506,
+      "mean_errors": {
+        "body_position_error": 0.05550992578905823,
+        "body_orientation_error": 0.20509567716489063,
+        "root_position_error": 1.651379028726768,
+        "root_orientation_error": 0.1817691594425641
+      }
+    },
+    {
+      "motion": "walk3_subject5",
+      "steps": 12330,
+      "expected_steps": 12330,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 988.0339779630303,
+      "normalized_return": 0.8013252051606086,
+      "mean_errors": {
+        "body_position_error": 0.05704699699128302,
+        "body_orientation_error": 0.11581102513601672,
+        "root_position_error": 3.8034488467326644,
+        "root_orientation_error": 0.0802017915399295
+      }
+    },
+    {
+      "motion": "walk4_subject1",
+      "steps": 8195,
+      "expected_steps": 8195,
+      "completion": 1.0,
+      "success": true,
+      "terminated": false,
+      "failure_detected": false,
+      "first_failure_step": null,
+      "detected_failure_reasons": [],
+      "failure_reason": null,
+      "evaluation_limited": false,
+      "return": 750.031396843493,
+      "normalized_return": 0.9152305025545979,
+      "mean_errors": {
+        "body_position_error": 0.0394754790150361,
+        "body_orientation_error": 0.07961970123259522,
+        "root_position_error": 0.26363422710950246,
+        "root_orientation_error": 0.046443439900572224
+      }
+    }
+  ],
+  "successes": 21,
+  "success_rate": 0.525,
+  "n_failed": 19,
+  "failed": [
+    "dance1_subject1",
+    "dance1_subject2",
+    "dance2_subject1",
+    "dance2_subject4",
+    "dance2_subject5",
+    "fallAndGetUp1_subject1",
+    "fallAndGetUp1_subject4",
+    "fallAndGetUp1_subject5",
+    "fallAndGetUp2_subject2",
+    "fallAndGetUp2_subject3",
+    "fallAndGetUp3_subject1",
+    "fight1_subject2",
+    "fight1_subject3",
+    "jumps1_subject2",
+    "run2_subject4",
+    "walk2_subject3",
+    "walk3_subject1",
+    "walk3_subject3",
+    "walk3_subject4"
+  ],
+  "mean_completion": 0.7339555132639213,
+  "evaluation_complete": true,
+  "normalized_return": 0.5855746662638438,
+  "normalized_return_framew": 0.6128211462986619,
+  "protocol": "first frame; full clip unless explicitly limited; deterministic policy; friction 1.0; no reset/sensor/action noise or domain randomization; self collisions disabled; height/tilt failure termination enabled",
+  "normalization": "per-clip undiscounted reward / (5 * control_dt * (frames - 1)); arithmetic mean over clips; no reward after failure",
+  "evaluation_wall_seconds": 686.1973706614226,
+  "iteration": 30000,
+  "training_environment_steps": 9604096,
+  "evaluation_limit": null
+}

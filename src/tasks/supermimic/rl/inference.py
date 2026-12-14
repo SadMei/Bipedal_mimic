@@ -7,6 +7,7 @@ import torch
 from ..models.legacy_policy import LEGACY_REFERENCE_SCHEMA, LegacyMotionActor
 from ..models.policy import REFERENCE_SCHEMAS, MotionActor
 from ..models.world_model import WorldModel
+from ..models.world_model_factory import build_world_model
 from .checkpoints import (
   POLICY_KIND,
   TRAINING_KIND,
@@ -73,7 +74,7 @@ def load_world_model(
   config = saved["config"]
   if "world_dims" not in config:
     raise ValueError("Checkpoint lacks world-model configuration: world_dims")
-  model = WorldModel(
+  model = build_world_model(
     saved["robot_metadata"],
     tuple(config["world_dims"]),
     config.get("termination_mode", "learned"),
@@ -101,7 +102,7 @@ def validate_environment(env, saved: dict) -> None:
   from .online_training import simulation_parameters
 
   validate_robot_metadata(
-    saved["robot_metadata"], robot_metadata(env.foundation_config.robot)
+    saved["robot_metadata"], robot_metadata(env.foundation_config.robot, env.foundation_config.physics_profile)
   )
   saved_simulation = saved.get("simulation")
   # Protocol-v3 BSRL checkpoints exported before explicit closed ankles were

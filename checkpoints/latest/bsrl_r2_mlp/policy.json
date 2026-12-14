@@ -1,0 +1,231 @@
+{
+  "export": {
+    "iteration": "30000",
+    "source_checkpoint": "/root/autodl-tmp/Bipedal_mimic/outputs/lafan_bsrl_r2_mlp_30000_20261203T093658Z/policy_iteration_030000.pt",
+    "source_sha256": "dd7266f8cbe0a238e095d9636221fd8b413a25f3a64dbc4825ff9b535a47f32e",
+    "reference_schema": "full_body_129_bsrl_v1",
+    "observation_dim": "48",
+    "reference_dim": "1290",
+    "normalization": "checkpoint observation/reference preprocessing embedded in graph",
+    "world_model_type": "mlp",
+    "input_contract": "history [B,10,obs_dim]; reference_features [B,reference_dim]; output action [B,12]",
+    "joint_names": "[\"joint_right_hip_yaw\", \"joint_right_hip_roll\", \"joint_right_hip_pitch\", \"joint_right_knee_pitch\", \"joint_right_ankle_pitch\", \"joint_right_ankle_roll\", \"joint_left_hip_yaw\", \"joint_left_hip_roll\", \"joint_left_hip_pitch\", \"joint_left_knee_pitch\", \"joint_left_ankle_pitch\", \"joint_left_ankle_roll\"]",
+    "simulation": "{\"action_scale\": 0.1, \"actuator_clock\": \"physics_steps_only\", \"actuator_delay_groups\": \"large_motors/hip_yaw/parallel_ankles\", \"actuator_delay_physics_steps\": [0, 4], \"ankle_joint_motor_rating_clamp\": false, \"ankle_topology\": \"analytical_parallel\", \"control_dt\": 0.02, \"joint_default_randomization\": \"target_offset_only; CAD qpos0 preserved\", \"motor_calibration\": \"historical_R2_envelope; November identification not applied\", \"motors\": {\"large\": {\"peak_power_w\": 1050.0, \"peak_speed_rad_s\": 15.132004614790837, \"peak_torque_nm\": 216.0}, \"small\": {\"peak_power_w\": 1250.0, \"peak_speed_rad_s\": 26.17993877991494, \"peak_torque_nm\": 112.0}}, \"nconmax\": 128, \"njmax\": 1024, \"nominal_pd\": {\"ankle_pitch\": [120.0, 0.0], \"ankle_roll\": [40.0, 0.0], \"hip_pitch\": [300.0, 2.0], \"hip_roll\": [200.0, 2.0], \"hip_yaw\": [200.0, 2.0], \"knee_pitch\": [300.0, 2.0]}, \"observation_bias_context\": \"encoder_bias + nominal_default - randomized_target_default\", \"physics_dt\": 0.005, \"physics_profile\": \"amp_r2\", \"physics_protocol_version\": 4, \"push_interval_s\": [2.5, 5.0], \"push_velocity_range\": {\"x\": [-0.3, 0.3], \"y\": [-0.3, 0.3], \"yaw\": [-0.2, 0.2]}, \"randomization_schedule\": {\"actuator_delay\": \"reset\", \"actuator_gains\": \"startup\", \"ankle_transmission\": \"startup\", \"base_com\": \"startup\", \"body_mass_and_inertia\": \"startup\", \"joint_armature\": \"startup\", \"joint_default_pos\": \"startup\", \"joint_friction\": \"startup\", \"physics_material\": \"reset\", \"push_xy_yaw\": \"interval_2.5_5s\"}, \"self_collisions\": true, \"solver_iterations\": 10, \"source_run\": \"2026-09-28_15-29-53_accad34_scale01_deploypd_robust_r2_ankle_transmission_40000it_8192env_20260928_1531\", \"training_reset_noise\": {\"angular_velocity_rad_s\": [0.52, 0.52, 0.78], \"joint_position_rad\": 0.1, \"linear_velocity_m_s\": [0.5, 0.5, 0.2], \"position_m\": [0.05, 0.05, 0.01], \"rotation_vector_rad\": [0.1, 0.1, 0.2]}, \"transmission_randomization\": {\"ratio_range\": [0.97, 1.03], \"response_time_range\": [0.0, 0.005], \"strength_range\": [0.9, 1.0]}}",
+    "physics_profile": "amp_r2",
+    "default_joint_pos": "[0.0, 0.0, -0.2, 0.4, -0.2, 0.0, 0.0, 0.0, -0.2, 0.4, -0.2, 0.0]",
+    "validation_samples": 64,
+    "validation_max_abs_error": 1.9073486328125e-06
+  },
+  "config": {
+    "seed": 0,
+    "num_envs": 128,
+    "capacity": 256,
+    "warmup_steps": 32,
+    "wm_only_iters": 0,
+    "collect_steps": 5,
+    "updates_per_collect": 2,
+    "wm_batches": 10,
+    "wm_batch_size": 128,
+    "policy_batch_size": 128,
+    "horizon": 32,
+    "critic_epochs": 5,
+    "critic_minibatches": 4,
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "action_noise": 0.1,
+    "episode_length_s": 10.0,
+    "world_dims": [
+      2048,
+      2048,
+      2048
+    ],
+    "actor_dims": [
+      2048,
+      1024,
+      512,
+      256
+    ],
+    "critic_dims": [
+      256,
+      128
+    ],
+    "clips": [],
+    "termination_mode": "learned",
+    "relative_orientation": false,
+    "motion_anchor_ori_b": true,
+    "diagnostics_batch_size": 64,
+    "compile": false,
+    "amp": "none",
+    "reference_dim": 1290,
+    "actor_input_normalization": true,
+    "critic_input_normalization": true,
+    "world_prediction": "state_delta",
+    "world_model_normalization": true,
+    "world_model_type": "mlp",
+    "world_history_length": 32,
+    "world_gru_hidden_size": 256,
+    "world_gru_layers": 2,
+    "enlnn_energy_weight": 0.2,
+    "enlnn_residual_weight": 0.0001,
+    "enlnn_anchor_weight": 0.0001,
+    "robot": "bsrl_12dof",
+    "physics_profile": "amp_r2"
+  },
+  "simulation": {
+    "physics_protocol_version": 4,
+    "ankle_topology": "analytical_parallel",
+    "self_collisions": true,
+    "training_reset_noise": {
+      "position_m": [
+        0.05,
+        0.05,
+        0.01
+      ],
+      "rotation_vector_rad": [
+        0.1,
+        0.1,
+        0.2
+      ],
+      "linear_velocity_m_s": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "angular_velocity_rad_s": [
+        0.52,
+        0.52,
+        0.78
+      ],
+      "joint_position_rad": 0.1
+    },
+    "randomization_schedule": {
+      "physics_material": "reset",
+      "joint_default_pos": "startup",
+      "base_com": "startup",
+      "actuator_gains": "startup",
+      "body_mass_and_inertia": "startup",
+      "joint_armature": "startup",
+      "joint_friction": "startup",
+      "actuator_delay": "reset",
+      "push_xy_yaw": "interval_2.5_5s",
+      "ankle_transmission": "startup"
+    },
+    "action_scale": 0.1,
+    "actuator_delay_physics_steps": [
+      0,
+      4
+    ],
+    "motors": {
+      "large": {
+        "peak_torque_nm": 216.0,
+        "peak_speed_rad_s": 15.132004614790837,
+        "peak_power_w": 1050.0
+      },
+      "small": {
+        "peak_torque_nm": 112.0,
+        "peak_speed_rad_s": 26.17993877991494,
+        "peak_power_w": 1250.0
+      }
+    },
+    "nconmax": 128,
+    "njmax": 1024,
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "solver_iterations": 10,
+    "physics_profile": "amp_r2",
+    "source_run": "2026-09-28_15-29-53_accad34_scale01_deploypd_robust_r2_ankle_transmission_40000it_8192env_20260928_1531",
+    "nominal_pd": {
+      "hip_yaw": [
+        200.0,
+        2.0
+      ],
+      "hip_roll": [
+        200.0,
+        2.0
+      ],
+      "hip_pitch": [
+        300.0,
+        2.0
+      ],
+      "knee_pitch": [
+        300.0,
+        2.0
+      ],
+      "ankle_pitch": [
+        120.0,
+        0.0
+      ],
+      "ankle_roll": [
+        40.0,
+        0.0
+      ]
+    },
+    "transmission_randomization": {
+      "ratio_range": [
+        0.97,
+        1.03
+      ],
+      "strength_range": [
+        0.9,
+        1.0
+      ],
+      "response_time_range": [
+        0.0,
+        0.005
+      ]
+    },
+    "push_interval_s": [
+      2.5,
+      5.0
+    ],
+    "push_velocity_range": {
+      "x": [
+        -0.3,
+        0.3
+      ],
+      "y": [
+        -0.3,
+        0.3
+      ],
+      "yaw": [
+        -0.2,
+        0.2
+      ]
+    },
+    "actuator_delay_groups": "large_motors/hip_yaw/parallel_ankles",
+    "actuator_clock": "physics_steps_only",
+    "joint_default_randomization": "target_offset_only; CAD qpos0 preserved",
+    "observation_bias_context": "encoder_bias + nominal_default - randomized_target_default",
+    "ankle_joint_motor_rating_clamp": false,
+    "motor_calibration": "historical_R2_envelope; November identification not applied"
+  },
+  "joint_names": [
+    "joint_right_hip_yaw",
+    "joint_right_hip_roll",
+    "joint_right_hip_pitch",
+    "joint_right_knee_pitch",
+    "joint_right_ankle_pitch",
+    "joint_right_ankle_roll",
+    "joint_left_hip_yaw",
+    "joint_left_hip_roll",
+    "joint_left_hip_pitch",
+    "joint_left_knee_pitch",
+    "joint_left_ankle_pitch",
+    "joint_left_ankle_roll"
+  ],
+  "default_joint_pos": [
+    0.0,
+    0.0,
+    -0.2,
+    0.4,
+    -0.2,
+    0.0,
+    0.0,
+    0.0,
+    -0.2,
+    0.4,
+    -0.2,
+    0.0
+  ]
+}
